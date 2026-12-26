@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resilience &amp; Error States — Tennis Cricket Challenges</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4D7C0F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3E6A00',
+        'primary-container': '#ECFCCB',
+        'on-primary-container': '#1E3700',
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'navy-hover': '#1F314D',
+        'navy-muted': '#9AACCE',
+        'secondary': '#EA580C',
+        'on-secondary': '#370E00',
+        'secondary-container': '#FFEDE7',
+        'on-secondary-container': '#7F2B00',
+        'live-lime': '#84CC16',
+        'on-live-lime': '#0F2000',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'crimson': '#DC2626',
+        'on-crimson': '#FFFFFF',
+        'crimson-soft': '#FEF2F2',
+        'on-crimson-soft': '#7F1D1D',
+        'amber-soft': '#FFF7ED',
+        'on-amber-soft': '#7C2D12',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'drawer-toggle': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes spin-slow {
+      to { transform: rotate(360deg); }
+    }
+    .spinner-ring {
+      animation: spin-slow 1s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner-ring { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased p-lg sm:p-xl">
+  <div class="max-w-4xl mx-auto flex flex-col gap-xl">
+
+    <!-- Sheet Title -->
+    <header class="flex flex-col gap-xs border-b border-outline pb-md">
+      <div class="flex items-center justify-between gap-md">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Resilience &amp; Error States Sheet
+        </h1>
+        <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-navy text-on-navy font-label text-label-sm">
+          Phase 4 • Outdoor Ground
+        </span>
+      </div>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+        High-contrast outdoor states for free-tier server cold starts, spotty ground networks, expired links, and rule conflicts.
+      </p>
+    </header>
+
+    <!-- 2-Column Grid of the 4 State Groups -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+
+      <!-- 1. Free-Tier Cold-Start Loading Card -->
+      <section aria-labelledby="state-1-heading" class="bg-surface-card border border-outline rounded-md overflow-hidden flex flex-col">
+        <div class="px-lg py-sm bg-surface-subtle border-b border-outline flex items-center justify-between gap-sm">
+          <h2 id="state-1-heading" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            1. Free-Tier Cold-Start Wake-Up
+          </h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">20–50s</span>
+        </div>
+
+        <!-- Mini App Shell Preview -->
+        <div class="flex-1 bg-surface flex flex-col">
+          <!-- Navy Header Strip -->
+          <div class="bg-navy text-on-navy px-lg py-sm flex items-center gap-sm">
+            <span class="inline-block w-sm h-sm rounded-full bg-live-lime" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Tennis Cricket Challenges</span>
+          </div>
+
+          <!-- Centered Cold-Start Card -->
+          <div class="p-lg flex-1 flex items-center justify-center">
+            <div role="status" aria-live="polite" class="w-full bg-surface-card border border-outline rounded-md p-lg flex flex-col items-center text-center gap-md">
+              <div class="w-[40px] h-[40px] rounded-full border-4 border-outline border-t-secondary spinner-ring" aria-hidden="true"></div>
+
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  Waking up match server...
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                  Free-tier servers sleep when idle. First load takes ~20–40 seconds.
+                </p>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="w-full h-sm rounded-full bg-surface-subtle overflow-hidden" aria-hidden="true">
+                <div class="w-2/5 h-full rounded-full bg-secondary"></div>
+              </div>
+
+              <button type="button" class="w-full inline-flex items-center justify-center min-h-touch-min px-lg py-sm rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle font-label text-label-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+                <span data-design-text-token="label-lg">Continue with Local Draft</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Offline & localStorage Draft Recovery States -->
+      <section aria-labelledby="state-2-heading" class="bg-surface-card border border-outline rounded-md overflow-hidden flex flex-col">
+        <div class="px-lg py-sm bg-surface-subtle border-b border-outline flex items-center justify-between gap-sm">
+          <h2 id="state-2-heading" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            2. Offline Banner &amp; Draft Recovery
+          </h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">localStorage</span>
+        </div>
+
+        <div class="p-lg flex-1 flex flex-col justify-between gap-md bg-surface">
+          <!-- Non-blocking Top Network Banner -->
+          <div role="status" aria-live="polite" class="bg-amber-soft text-on-amber-soft border border-secondary rounded-md p-md flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">wifi_off</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">
+                Offline on the ground — changes are saved to this device
+              </span>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-md py-xs rounded bg-surface-card text-on-amber-soft border border-secondary/40 hover:bg-secondary-container font-label text-label-md cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+              <span data-design-text-token="label-md">Retry</span>
+            </button>
+          </div>
+
+          <!-- Draft Recovery Card -->
+          <article class="bg-surface-card border border-outline rounded-md p-lg flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[22px] text-primary shrink-0" aria-hidden="true">restore</span>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                  Resume Unfinished Match Setup?
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+                  Street Kings (5 players) vs Gully Warriors (3 players) • Saved 5 mins ago
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+              <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+                <span data-design-text-token="label-lg">Resume Draft</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center min-h-touch-min px-lg py-sm rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle font-label text-label-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+                <span data-design-text-token="label-lg">Start Fresh</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Match Not Found / Expired State (HTTP 404) -->
+      <section aria-labelledby="state-3-heading" class="bg-surface-card border border-outline rounded-md overflow-hidden flex flex-col">
+        <div class="px-lg py-sm bg-surface-subtle border-b border-outline flex items-center justify-between gap-sm">
+          <h2 id="state-3-heading" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            3. Match Not Found / Expired
+          </h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">HTTP 404</span>
+        </div>
+
+        <div class="p-lg flex-1 bg-surface flex items-center justify-center">
+          <div role="status" class="w-full bg-surface-card border border-outline rounded-md p-lg flex flex-col items-center text-center gap-md">
+            <div class="w-[48px] h-[48px] rounded-full bg-surface-subtle border border-outline flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px] text-navy" aria-hidden="true">link_off</span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Match Not Found
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                This match link may be invalid or automatically expired after 30 days.
+              </p>
+            </div>
+
+            <a href="../screens/match-team-setup/MatchTeamSetup.html" class="w-full inline-flex items-center justify-center gap-sm min-h-touch-min px-xl py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg">Create a New Match</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Rule-Violation & Rate-Limit Alerts (HTTP 409 & 429) -->
+      <section aria-labelledby="state-4-heading" class="bg-surface-card border border-outline rounded-md overflow-hidden flex flex-col">
+        <div class="px-lg py-sm bg-surface-subtle border-b border-outline flex items-center justify-between gap-sm">
+          <h2 id="state-4-heading" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            4. Rule Conflict &amp; Rate-Limit Alerts
+          </h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">HTTP 409 / 429</span>
+        </div>
+
+        <div class="p-lg flex-1 bg-surface flex flex-col justify-center gap-md">
+          <!-- HTTP 409 Conflict Banner -->
+          <div role="alert" aria-live="assertive" class="bg-crimson-soft text-on-crimson-soft border border-crimson rounded-md p-md flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-crimson shrink-0" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-crimson-soft uppercase tracking-wider">HTTP 409 Conflict</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md">
+                Action blocked: No swap lifelines remaining for Team A. Match state synced.
+              </p>
+            </div>
+          </div>
+
+          <!-- HTTP 429 Rate-Limit Banner -->
+          <div role="status" aria-live="polite" class="bg-amber-soft text-on-amber-soft border border-secondary rounded-md p-md flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">hourglass_top</span>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-amber-soft uppercase tracking-wider">HTTP 429 Rate Limit</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md">
+                Too many taps — please wait a few seconds before trying again.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+
+</body></html>

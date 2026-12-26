@@ -1,0 +1,698 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Match &amp; Team Setup — Tennis Cricket Challenges</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4D7C0F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3E6A00',
+        'primary-container': '#ECFCCB',
+        'on-primary-container': '#1E3700',
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'navy-hover': '#1F314D',
+        'navy-muted': '#9AACCE',
+        'secondary': '#EA580C',
+        'on-secondary': '#370E00',
+        'secondary-container': '#FFEDE7',
+        'on-secondary-container': '#7F2B00',
+        'live-lime': '#84CC16',
+        'on-live-lime': '#0F2000',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'crimson': '#DC2626',
+        'on-crimson': '#FFFFFF',
+        'crimson-soft': '#FEF2F2',
+        'on-crimson-soft': '#7F1D1D',
+        'amber-soft': '#FFF7ED',
+        'on-amber-soft': '#7C2D12',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'drawer-toggle': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar (Shared Shell) -->
+    <header class="sticky top-0 z-30 bg-navy text-on-navy border-b border-navy-hover">
+      <div class="max-w-5xl mx-auto px-lg py-sm flex items-center justify-between gap-sm min-h-[60px]">
+        <!-- Left: Logo Mark + Brand -->
+        <a href="MatchTeamSetup.html" class="flex items-center gap-md min-h-touch-min focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy rounded">
+          <div class="w-[36px] h-[36px] rounded bg-navy-hover border border-navy-muted/30 flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" fill="#84CC16" stroke="#FFFFFF" stroke-width="1.5"></circle>
+              <path d="M7.5 5.5C9.8 8.5 9.8 15.5 7.5 18.5" stroke="#0B1F3A" stroke-width="1.6" stroke-linecap="round"></path>
+              <path d="M16.5 5.5C14.2 8.5 14.2 15.5 16.5 18.5" stroke="#0B1F3A" stroke-width="1.6" stroke-linecap="round"></path>
+              <circle cx="18.5" cy="5.5" r="2.5" fill="#EA580C"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy leading-tight">Tennis Cricket</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted uppercase tracking-wider">Challenges</span>
+          </div>
+        </a>
+
+        <!-- Right: Schedule Toggle + Support/Community -->
+        <div class="flex items-center gap-xs">
+          <button id="top-schedule-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-xs min-h-touch-min px-md py-sm rounded bg-navy-hover text-on-navy border border-navy-muted/30 hover:border-navy-muted transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Schedule</span>
+          </button>
+
+          <button id="support-btn" type="button" aria-label="Support and Community" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min rounded bg-navy-hover text-on-navy border border-navy-muted/30 hover:border-navy-muted transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step Progress Strip -->
+      <div class="bg-navy-hover/60 border-t border-navy-muted/20">
+        <div class="max-w-5xl mx-auto px-lg py-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="inline-block w-[8px] h-[8px] rounded-full bg-live-lime" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-navy">Step 1 of 2: Match &amp; Team Setup</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted tabular-nums">Phase 1 • Pre-Match</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-lg py-xl pb-[104px] flex flex-col gap-xl">
+
+      <!-- Page Heading -->
+      <section class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Set Up Teams &amp; Squads</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+          Name both sides, pick team badges, and build 1 to 11 player rosters. Swap Lifelines auto-calculate from squad size.
+        </p>
+      </section>
+
+      <!-- Teams Grid (Stacked on Mobile, Side-by-Side on Desktop) -->
+      <section aria-label="Team Setup" class="grid grid-cols-1 md:grid-cols-2 gap-lg items-start">
+
+        <!-- TEAM A CARD -->
+        <article id="team-a-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline rounded-md p-lg flex flex-col gap-lg">
+          <!-- Card Header -->
+          <header class="flex flex-wrap items-center justify-between gap-sm pb-md border-b border-outline">
+            <div class="flex items-center gap-sm">
+              <div id="team-a-badge-icon" class="w-[40px] h-[40px] rounded bg-navy text-on-navy flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_fire_department</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider block">Team A • Home</span>
+                <h2 id="team-a-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Street Kings</h2>
+              </div>
+            </div>
+
+            <!-- Auto-Calculated Lifeline Badge -->
+            <span id="team-a-lifeline-badge" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">5 Players • 2 Swap Lifelines</span>
+            </span>
+          </header>
+
+          <!-- Team Name Input -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Team A Name</span>
+            <input id="team-a-name-input" type="text" value="Street Kings" maxlength="28" placeholder="Enter team name" class="min-h-touch-min w-full rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+          </label>
+
+          <!-- Team Icon Picker -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Team Icon</span>
+            <div id="team-a-icon-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-sm" role="radiogroup" aria-label="Team A Icon">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Player Roster Builder -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Player Roster (1–11)</span>
+              <span id="team-a-count-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">5 / 11</span>
+            </div>
+
+            <!-- Quick-Add Player Row -->
+            <div class="flex items-stretch gap-sm">
+              <input id="team-a-player-input" type="text" maxlength="24" placeholder="Player name (e.g. Rohan)" aria-label="Add player to Team A" class="min-h-touch-min flex-1 rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+              <button id="team-a-add-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs min-h-touch-min px-lg py-sm rounded bg-navy text-on-navy hover:bg-navy-hover active:scale-[0.99] transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add</span>
+              </button>
+            </div>
+
+            <!-- Inline Validation Hint -->
+            <p id="team-a-validation" role="alert" hidden class="px-md py-sm rounded bg-error-container text-on-error-container font-body text-body-sm flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+              <span></span>
+            </p>
+
+            <!-- Numbered Player List -->
+            <ul id="team-a-roster" class="flex flex-col gap-xs" aria-label="Team A Players">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+        </article>
+
+        <!-- TEAM B CARD -->
+        <article id="team-b-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline rounded-md p-lg flex flex-col gap-lg">
+          <!-- Card Header -->
+          <header class="flex flex-wrap items-center justify-between gap-sm pb-md border-b border-outline">
+            <div class="flex items-center gap-sm">
+              <div id="team-b-badge-icon" class="w-[40px] h-[40px] rounded bg-navy text-on-navy flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bolt</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider block">Team B • Away</span>
+                <h2 id="team-b-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Gully Warriors</h2>
+              </div>
+            </div>
+
+            <!-- Auto-Calculated Lifeline Badge -->
+            <span id="team-b-lifeline-badge" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">5 Players • 2 Swap Lifelines</span>
+            </span>
+          </header>
+
+          <!-- Team Name Input -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Team B Name</span>
+            <input id="team-b-name-input" type="text" value="Gully Warriors" maxlength="28" placeholder="Enter team name" class="min-h-touch-min w-full rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+          </label>
+
+          <!-- Team Icon Picker -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Team Icon</span>
+            <div id="team-b-icon-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-sm" role="radiogroup" aria-label="Team B Icon">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Player Roster Builder -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Player Roster (1–11)</span>
+              <span id="team-b-count-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">5 / 11</span>
+            </div>
+
+            <!-- Quick-Add Player Row -->
+            <div class="flex items-stretch gap-sm">
+              <input id="team-b-player-input" type="text" maxlength="24" placeholder="Player name (e.g. Vikram)" aria-label="Add player to Team B" class="min-h-touch-min flex-1 rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+              <button id="team-b-add-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs min-h-touch-min px-lg py-sm rounded bg-navy text-on-navy hover:bg-navy-hover active:scale-[0.99] transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add</span>
+              </button>
+            </div>
+
+            <!-- Inline Validation Hint -->
+            <p id="team-b-validation" role="alert" hidden class="px-md py-sm rounded bg-error-container text-on-error-container font-body text-body-sm flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+              <span></span>
+            </p>
+
+            <!-- Numbered Player List -->
+            <ul id="team-b-roster" class="flex flex-col gap-xs" aria-label="Team B Players">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- Optional Collapsible: Schedule Match Date & Time -->
+      <section class="bg-surface-card border border-outline rounded-md overflow-hidden">
+        <button id="schedule-collapse-btn" type="button" aria-expanded="false" aria-controls="schedule-panel" class="w-full min-h-touch-min px-lg py-md flex items-center justify-between gap-md text-left hover:bg-surface-subtle transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy cursor-pointer">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[22px] text-navy" aria-hidden="true">event</span>
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface block">Schedule Match Date &amp; Time</span>
+              <span id="schedule-summary-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Optional • Playing right now</span>
+            </div>
+          </div>
+          <span id="schedule-chevron" class="material-symbols-outlined text-[22px] text-on-surface-muted transition-transform duration-drawer-toggle" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div id="schedule-panel" hidden class="p-lg border-t border-outline bg-surface grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Match Date</span>
+            <input id="match-date-input" type="date" class="min-h-touch-min w-full rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Start Time</span>
+            <input id="match-time-input" type="time" class="min-h-touch-min w-full rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ground / Box Turf</span>
+            <input id="match-ground-input" type="text" placeholder="e.g. Shivaji Park Pitch 2" class="min-h-touch-min w-full rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+          </label>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom CTA Bar -->
+    <footer class="sticky bottom-0 z-20 bg-surface-card border-t border-outline">
+      <div class="max-w-5xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+        <div class="hidden sm:flex flex-col">
+          <span id="footer-matchup-summary" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Street Kings vs Gully Warriors</span>
+          <span id="footer-roster-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">10 total players • Ready for toss &amp; challenges</span>
+        </div>
+        <a id="next-challenges-btn" href="../challenge-pool-selector/ChallengePoolSelector.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm min-h-touch-min px-xl py-md rounded bg-primary text-on-primary hover:bg-primary-hover active:scale-[0.99] transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Next: Select Challenges (20)</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Support / Community Modal -->
+  <dialog id="support-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="support-modal-title" class="w-full max-w-md rounded-md bg-surface-card text-on-surface-card border border-outline p-0 backdrop:bg-navy/60">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="support-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Support &amp; Community</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Quick pitch rules &amp; organizer help</p>
+      </div>
+      <button id="support-close-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min -m-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-lg flex flex-col gap-md">
+      <div class="p-md rounded bg-surface-subtle border border-outline flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">How Swap Lifelines Work</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          Each team earns Swap Lifelines based on squad size (1–3 players: 1 Lifeline, 4–7 players: 2 Lifelines, 8–11 players: 3 Lifelines). Use them during play to swap an active challenge.
+        </p>
+      </div>
+      <div class="p-md rounded bg-surface-subtle border border-outline flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Impact Player Tag</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          Mark key finishers or strike bowlers as Impact players so captains can track them when high-difficulty challenges drop.
+        </p>
+      </div>
+    </div>
+    <footer class="p-lg border-t border-outline flex items-center justify-end bg-surface">
+      <button id="support-done-btn" type="button" class="min-h-touch-min px-lg py-sm rounded bg-navy text-on-navy font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Got It</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const ICONS = [
+        { id: 'local_fire_department', label: 'Fire' },
+        { id: 'bolt', label: 'Thunder' },
+        { id: 'crown', label: 'Crown' },
+        { id: 'sports_cricket', label: 'Bat' },
+        { id: 'shield', label: 'Shield' },
+        { id: 'emoji_events', label: 'Trophy' }
+      ];
+
+      const state = {
+        teamA: {
+          name: 'Street Kings',
+          icon: 'local_fire_department',
+          players: [
+            { name: 'Aarav Mehta', impact: true },
+            { name: 'Rohan Patil', impact: false },
+            { name: 'Kabir Shah', impact: false },
+            { name: 'Siddharth Rao', impact: true },
+            { name: 'Devansh Joshi', impact: false }
+          ]
+        },
+        teamB: {
+          name: 'Gully Warriors',
+          icon: 'bolt',
+          players: [
+            { name: 'Vikram Nair', impact: true },
+            { name: 'Arjun Verma', impact: false },
+            { name: 'Karan Malhotra', impact: false },
+            { name: 'Pranav Kulkarni', impact: true },
+            { name: 'Yash Thakur', impact: false }
+          ]
+        },
+        scheduleOpen: false,
+        matchDate: '',
+        matchTime: '',
+        matchGround: ''
+      };
+
+      try {
+        const saved = localStorage.getItem('tcc_phase1_teams');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.teamA && parsed.teamB) {
+            state.teamA = parsed.teamA;
+            state.teamB = parsed.teamB;
+            state.matchDate = parsed.matchDate || '';
+            state.matchTime = parsed.matchTime || '';
+            state.matchGround = parsed.matchGround || '';
+          }
+        }
+      } catch (e) {}
+
+      function persist() {
+        try {
+          localStorage.setItem('tcc_phase1_teams', JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function calcLifelines(count) {
+        if (count <= 0) return 0;
+        if (count <= 3) return 1;
+        if (count <= 7) return 2;
+        return 3;
+      }
+
+      function renderIcons(teamKey) {
+        const grid = document.getElementById(teamKey === 'teamA' ? 'team-a-icon-grid' : 'team-b-icon-grid');
+        const current = state[teamKey].icon;
+        grid.innerHTML = '';
+        ICONS.forEach((ic) => {
+          const active = ic.id === current;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', active ? 'true' : 'false');
+          btn.setAttribute('aria-label', ic.label);
+          btn.title = ic.label;
+          btn.className = active
+            ? 'min-h-touch-min rounded bg-navy text-on-navy border border-navy flex flex-col items-center justify-center gap-xs p-xs cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'
+            : 'min-h-touch-min rounded bg-surface-subtle text-on-surface-muted border border-outline hover:border-outline-strong hover:text-on-surface flex flex-col items-center justify-center gap-xs p-xs cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+          btn.innerHTML = '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + ic.id + '</span>';
+          btn.addEventListener('click', () => {
+            state[teamKey].icon = ic.id;
+            renderTeam(teamKey);
+            persist();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function showValidation(teamKey, message) {
+        const el = document.getElementById(teamKey === 'teamA' ? 'team-a-validation' : 'team-b-validation');
+        if (!message) {
+          el.hidden = true;
+          return;
+        }
+        el.querySelector('span:last-child').textContent = message;
+        el.hidden = false;
+      }
+
+      function renderRoster(teamKey) {
+        const list = document.getElementById(teamKey === 'teamA' ? 'team-a-roster' : 'team-b-roster');
+        const players = state[teamKey].players;
+        list.innerHTML = '';
+
+        if (players.length === 0) {
+          showValidation(teamKey, 'Add at least 1 player to form a squad (1–11 players).');
+        } else if (players.length > 11) {
+          showValidation(teamKey, 'Maximum 11 players allowed per team.');
+        } else {
+          showValidation(teamKey, '');
+        }
+
+        players.forEach((p, idx) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-sm px-md py-xs rounded border border-outline bg-surface min-h-touch-min';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-sm min-w-0';
+          left.innerHTML =
+            '<span class="font-mono text-mono-sm text-on-surface-muted tabular-nums w-[22px] shrink-0">' + (idx + 1) + '.</span>' +
+            '<span class="font-body text-body-md text-on-surface truncate">' + p.name.replace(/</g, '&lt;') + '</span>';
+
+          const right = document.createElement('div');
+          right.className = 'flex items-center gap-xs shrink-0';
+
+          const impactBtn = document.createElement('button');
+          impactBtn.type = 'button';
+          impactBtn.setAttribute('aria-pressed', p.impact ? 'true' : 'false');
+          impactBtn.className = p.impact
+            ? 'min-h-[36px] px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/40 font-label text-label-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'
+            : 'min-h-[36px] px-sm py-xs rounded-full bg-surface-card text-on-surface-muted border border-outline-strong hover:text-on-surface font-label text-label-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+          impactBtn.textContent = 'Impact';
+          impactBtn.addEventListener('click', () => {
+            state[teamKey].players[idx].impact = !state[teamKey].players[idx].impact;
+            renderTeam(teamKey);
+            persist();
+          });
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.setAttribute('aria-label', 'Remove ' + p.name);
+          removeBtn.className = 'inline-flex items-center justify-center w-[36px] h-[36px] rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-tap-feedback cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+          removeBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>';
+          removeBtn.addEventListener('click', () => {
+            state[teamKey].players.splice(idx, 1);
+            renderTeam(teamKey);
+            persist();
+          });
+
+          right.appendChild(impactBtn);
+          right.appendChild(removeBtn);
+          li.appendChild(left);
+          li.appendChild(right);
+          list.appendChild(li);
+        });
+      }
+
+      function renderTeam(teamKey) {
+        const prefix = teamKey === 'teamA' ? 'team-a' : 'team-b';
+        const team = state[teamKey];
+        document.getElementById(prefix + '-heading').textContent = team.name || (teamKey === 'teamA' ? 'Team A' : 'Team B');
+        document.getElementById(prefix + '-badge-icon').innerHTML =
+          '<span class="material-symbols-outlined text-[22px]" aria-hidden="true">' + team.icon + '</span>';
+
+        const count = team.players.length;
+        const lifelines = calcLifelines(count);
+        const badgeText = count + (count === 1 ? ' Player' : ' Players') + ' • ' + lifelines + (lifelines === 1 ? ' Swap Lifeline' : ' Swap Lifelines');
+        document.getElementById(prefix + '-lifeline-badge').querySelector('span:last-child').textContent = badgeText;
+        document.getElementById(prefix + '-count-label').textContent = count + ' / 11';
+
+        renderIcons(teamKey);
+        renderRoster(teamKey);
+        updateFooterSummary();
+      }
+
+      function updateFooterSummary() {
+        const aName = state.teamA.name.trim() || 'Team A';
+        const bName = state.teamB.name.trim() || 'Team B';
+        const total = state.teamA.players.length + state.teamB.players.length;
+        document.getElementById('footer-matchup-summary').textContent = aName + ' vs ' + bName;
+        document.getElementById('footer-roster-summary').textContent = total + ' total players • Ready for challenges';
+      }
+
+      function bindTeamEvents(teamKey) {
+        const prefix = teamKey === 'teamA' ? 'team-a' : 'team-b';
+        const nameInput = document.getElementById(prefix + '-name-input');
+        const playerInput = document.getElementById(prefix + '-player-input');
+        const addBtn = document.getElementById(prefix + '-add-btn');
+
+        nameInput.value = state[teamKey].name;
+        nameInput.addEventListener('input', (e) => {
+          state[teamKey].name = e.target.value;
+          document.getElementById(prefix + '-heading').textContent = e.target.value.trim() || (teamKey === 'teamA' ? 'Team A' : 'Team B');
+          updateFooterSummary();
+          persist();
+        });
+
+        function addPlayer() {
+          const val = playerInput.value.trim();
+          if (!val) {
+            showValidation(teamKey, 'Enter a player name before adding.');
+            playerInput.focus();
+            return;
+          }
+          if (state[teamKey].players.length >= 11) {
+            showValidation(teamKey, 'Squad is full (maximum 11 players per team).');
+            return;
+          }
+          state[teamKey].players.push({ name: val, impact: false });
+          playerInput.value = '';
+          renderTeam(teamKey);
+          persist();
+        }
+
+        addBtn.addEventListener('click', addPlayer);
+        playerInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addPlayer();
+          }
+        });
+      }
+
+      // Schedule toggle sync (Top bar + Collapsible row)
+      const topScheduleBtn = document.getElementById('top-schedule-toggle');
+      const collapseBtn = document.getElementById('schedule-collapse-btn');
+      const schedulePanel = document.getElementById('schedule-panel');
+      const chevron = document.getElementById('schedule-chevron');
+      const dateInput = document.getElementById('match-date-input');
+      const timeInput = document.getElementById('match-time-input');
+      const groundInput = document.getElementById('match-ground-input');
+      const summaryText = document.getElementById('schedule-summary-text');
+
+      dateInput.value = state.matchDate;
+      timeInput.value = state.matchTime;
+      groundInput.value = state.matchGround;
+
+      function updateScheduleSummary() {
+        if (state.matchDate || state.matchTime || state.matchGround) {
+          const parts = [state.matchDate, state.matchTime, state.matchGround].filter(Boolean);
+          summaryText.textContent = parts.join(' • ');
+        } else {
+          summaryText.textContent = 'Optional • Playing right now';
+        }
+      }
+
+      function setScheduleOpen(open) {
+        state.scheduleOpen = open;
+        schedulePanel.hidden = !open;
+        collapseBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        topScheduleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+        chevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      topScheduleBtn.addEventListener('click', () => {
+        setScheduleOpen(!state.scheduleOpen);
+        if (state.scheduleOpen) {
+          collapseBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+      collapseBtn.addEventListener('click', () => setScheduleOpen(!state.scheduleOpen));
+
+      [dateInput, timeInput, groundInput].forEach((inp) => {
+        inp.addEventListener('input', () => {
+          state.matchDate = dateInput.value;
+          state.matchTime = timeInput.value;
+          state.matchGround = groundInput.value;
+          updateScheduleSummary();
+          persist();
+        });
+      });
+
+      // Next button validation
+      document.getElementById('next-challenges-btn').addEventListener('click', (e) => {
+        let hasError = false;
+        if (state.teamA.players.length < 1 || state.teamA.players.length > 11) {
+          showValidation('teamA', 'Team A must have between 1 and 11 players.');
+          hasError = true;
+        }
+        if (state.teamB.players.length < 1 || state.teamB.players.length > 11) {
+          showValidation('teamB', 'Team B must have between 1 and 11 players.');
+          hasError = true;
+        }
+        if (hasError) {
+          e.preventDefault();
+        } else {
+          persist();
+        }
+      });
+
+      // Support modal
+      const supportModal = document.getElementById('support-modal');
+      document.getElementById('support-btn').addEventListener('click', () => supportModal.showModal());
+      document.getElementById('support-close-btn').addEventListener('click', () => supportModal.close());
+      document.getElementById('support-done-btn').addEventListener('click', () => supportModal.close());
+
+      bindTeamEvents('teamA');
+      bindTeamEvents('teamB');
+      renderTeam('teamA');
+      renderTeam('teamB');
+      updateScheduleSummary();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Match Arena — Tennis Cricket Challenges</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4D7C0F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3E6A00',
+        'primary-container': '#ECFCCB',
+        'on-primary-container': '#1E3700',
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'navy-hover': '#1F314D',
+        'navy-muted': '#9AACCE',
+        'secondary': '#EA580C',
+        'on-secondary': '#370E00',
+        'secondary-container': '#FFEDE7',
+        'on-secondary-container': '#7F2B00',
+        'live-lime': '#84CC16',
+        'on-live-lime': '#0F2000',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'crimson': '#DC2626',
+        'on-crimson': '#FFFFFF',
+        'crimson-soft': '#FEF2F2',
+        'on-crimson-soft': '#7F1D1D',
+        'amber-soft': '#FFF7ED',
+        'on-amber-soft': '#7C2D12',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'drawer-toggle': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar & Sub-Navigation -->
+    <header class="sticky top-0 z-30 bg-navy text-on-navy border-b border-navy-hover">
+      <div class="max-w-5xl mx-auto px-lg py-sm flex items-center justify-between gap-sm min-h-[60px]">
+        <!-- Left: LIVE status dot + Match Title -->
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-navy-hover border border-live-lime/40 shrink-0">
+            <span class="inline-block w-sm h-sm rounded-full bg-live-lime" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-live-lime uppercase tracking-wider">LIVE</span>
+          </div>
+          <h1 id="match-title-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-navy truncate">
+            Street Kings vs Gully Warriors
+          </h1>
+        </div>
+
+        <!-- Right: Share Match Icon Button -->
+        <button id="share-match-btn" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Share Match" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min rounded bg-navy-hover text-on-navy border border-navy-muted/30 hover:border-navy-muted transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+        </button>
+      </div>
+
+      <!-- Segmented 2-Tab Sub-Navigation -->
+      <nav aria-label="Match Sections" class="bg-navy-hover/70 border-t border-navy-muted/20">
+        <div class="max-w-5xl mx-auto px-lg grid grid-cols-2">
+          <button id="tab-live-arena" type="button" aria-selected="true" class="min-h-touch-min flex items-center justify-center gap-xs border-b-2 border-live-lime text-on-navy font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_cricket</span>
+            <span data-design-text-token="label-md">Live Arena</span>
+          </button>
+
+          <button id="tab-event-log" type="button" aria-selected="false" class="min-h-touch-min flex items-center justify-center gap-xs border-b-2 border-transparent text-navy-muted hover:text-on-navy font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span id="event-log-tab-label" data-design-text-token="label-md" class="tabular-nums">Event Log (4)</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-lg py-lg pb-[112px] flex flex-col gap-lg">
+
+      <!-- Phase 3 Deferred Notice (Shown only if Event Log tab clicked) -->
+      <div id="event-log-notice" role="status" hidden class="bg-surface-card border border-outline rounded-md p-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-navy" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+            Full ball-by-ball Event Log &amp; Scoreboard history opens in Phase 3.
+          </p>
+        </div>
+        <button id="dismiss-log-notice" type="button" class="min-h-[40px] px-md py-xs rounded bg-surface-subtle text-on-surface font-label text-label-sm cursor-pointer">
+          Back to Arena
+        </button>
+      </div>
+
+      <!-- Spectator Mode Read-Only Banner -->
+      <div id="spectator-banner" role="status" hidden class="bg-navy text-on-navy rounded-md px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-live-lime" aria-hidden="true">visibility</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Viewing Live — Host Controls Locked</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted uppercase">Spectator</span>
+      </div>
+
+      <!-- Match Completed Banner -->
+      <section id="completed-banner" role="status" hidden class="bg-primary-container text-on-primary-container border border-primary/30 rounded-md p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <div class="w-[40px] h-[40px] rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container">Match Completed — All Players Played</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">
+              Every squad member has completed their challenge turn.
+            </p>
+          </div>
+        </div>
+        <button id="reset-demo-btn" type="button" class="min-h-touch-min px-lg py-sm rounded bg-primary text-on-primary font-label text-label-md cursor-pointer shrink-0">
+          Replay Demo Match
+        </button>
+      </section>
+
+      <!-- 2. Team Scoreboard / Resource Strip (Compact 2-Column Summary) -->
+      <section aria-label="Team Resources" class="grid grid-cols-2 gap-sm sm:gap-md">
+        <!-- Team A Resource Card -->
+        <article id="team-a-resource-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline rounded-md p-md sm:p-lg flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <div class="w-[32px] h-[32px] rounded bg-navy text-on-navy flex items-center justify-center shrink-0">
+              <span id="team-a-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">local_fire_department</span>
+            </div>
+            <h2 id="team-a-name" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Street Kings</h2>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-xs">
+              <span id="team-a-lifelines-pill" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">swap_horiz</span>
+                <span>2 Lifelines Left</span>
+              </span>
+              <span id="team-a-unplayed-pill" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm tabular-nums">
+                3 Unplayed
+              </span>
+            </div>
+            <div>
+              <span id="team-a-impact-pill" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-sm">
+                Impact: Available
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Team B Resource Card -->
+        <article id="team-b-resource-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline rounded-md p-md sm:p-lg flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <div class="w-[32px] h-[32px] rounded bg-navy text-on-navy flex items-center justify-center shrink-0">
+              <span id="team-b-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+            </div>
+            <h2 id="team-b-name" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Gully Warriors</h2>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-xs">
+              <span id="team-b-lifelines-pill" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">swap_horiz</span>
+                <span>2 Lifelines Left</span>
+              </span>
+              <span id="team-b-unplayed-pill" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm tabular-nums">
+                3 Unplayed
+              </span>
+            </div>
+            <div>
+              <span id="team-b-impact-pill" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-sm">
+                Impact: Available
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Active Matchup & First-Turn Toss Card (Hero Focus) -->
+      <section aria-label="Active Matchup" class="bg-surface-card border border-outline rounded-md overflow-hidden flex flex-col">
+        <!-- Top Toss Banner -->
+        <div class="bg-secondary-container text-on-secondary-container border-b border-secondary/30 px-lg py-md flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">toll</span>
+            <span id="toss-banner-text" data-design-text-token="label-lg" class="font-label text-label-lg">
+              TOSS: Gully Warriors (Sagar) Plays First
+            </span>
+          </div>
+          <span id="turn-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded bg-surface-card text-on-surface border border-secondary/30 tabular-nums shrink-0">
+            Turn 5
+          </span>
+        </div>
+
+        <!-- Head-to-Head Player Pairing -->
+        <div class="p-lg grid grid-cols-[1fr_auto_1fr] items-center gap-sm sm:gap-lg">
+          <!-- Left: Team A Player -->
+          <div class="flex flex-col items-center text-center gap-xs p-sm rounded bg-surface border border-outline">
+            <div class="w-[36px] h-[36px] rounded-full bg-navy text-on-navy flex items-center justify-center">
+              <span id="active-a-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">local_fire_department</span>
+            </div>
+            <span id="active-a-player" data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Aarav Mehta</span>
+            <span id="active-a-order" data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm">
+              Plays 2nd
+            </span>
+          </div>
+
+          <!-- Center: VS Divider Badge -->
+          <div class="w-[40px] h-[40px] rounded-full bg-navy text-on-navy flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">VS</span>
+          </div>
+
+          <!-- Right: Team B Player -->
+          <div class="flex flex-col items-center text-center gap-xs p-sm rounded bg-surface border border-outline">
+            <div class="w-[36px] h-[36px] rounded-full bg-navy text-on-navy flex items-center justify-center">
+              <span id="active-b-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </div>
+            <span id="active-b-player" data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Sagar Verma</span>
+            <span id="active-b-order" data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-sm">
+              Plays 1st
+            </span>
+          </div>
+        </div>
+
+        <!-- Active Challenge Box inside the card -->
+        <div class="mx-lg mb-lg p-lg rounded bg-surface border border-outline flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <span id="challenge-category-pill" data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-navy text-on-navy font-label text-label-sm">
+                Batting
+              </span>
+              <span id="challenge-difficulty-pill" data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container border border-warning/20 font-label text-label-sm">
+                Medium
+              </span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Active Challenge</span>
+          </div>
+
+          <h2 id="challenge-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Power Hitter
+          </h2>
+          <p id="challenge-rule" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Maximum runs in 12 balls.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Host Action Controls (Hidden in Spectator Mode) -->
+      <section id="host-controls-section" aria-label="Host Controls" class="bg-surface-card border border-outline rounded-md p-lg flex flex-col gap-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Manage Active Players</span>
+
+          <!-- Team Selector for Swap / Impact -->
+          <div class="grid grid-cols-2 gap-xs bg-surface-subtle p-xs rounded border border-outline" role="group" aria-label="Select team for lifeline or impact">
+            <button id="ctrl-select-a" type="button" aria-pressed="true" class="min-h-[40px] px-md py-xs rounded bg-navy text-on-navy font-label text-label-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+              Street Kings
+            </button>
+            <button id="ctrl-select-b" type="button" aria-pressed="false" class="min-h-[40px] px-md py-xs rounded bg-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+              Gully Warriors
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Action Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+          <button id="swap-player-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm min-h-touch-min px-lg py-md rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle active:scale-[0.99] transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-50 disabled:pointer-events-none cursor-pointer">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Swap Player (Lifeline)</span>
+          </button>
+
+          <button id="impact-player-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm min-h-touch-min px-lg py-md rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle active:scale-[0.99] transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-50 disabled:pointer-events-none cursor-pointer">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Use Impact Player</span>
+          </button>
+        </div>
+
+        <!-- Explicit Disabled Helper Text -->
+        <p id="swap-disabled-helper" hidden class="px-md py-sm rounded bg-surface-subtle border border-outline font-body text-body-sm text-on-surface-muted flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">block</span>
+          <span id="swap-disabled-reason">Swap Player disabled: 0 Swap Lifelines remaining for this team.</span>
+        </p>
+      </section>
+
+      <!-- Compact View State Switcher (For testing Host / Disabled / Spectator / Completed states) -->
+      <section aria-label="View State Preview" class="bg-surface-card border border-outline rounded-md p-md flex flex-wrap items-center justify-between gap-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Arena State:</span>
+        <div class="flex flex-wrap items-center gap-xs">
+          <button id="state-btn-live" type="button" aria-pressed="true" class="min-h-[36px] px-md py-xs rounded-full bg-navy text-on-navy font-label text-label-sm cursor-pointer">Live Host</button>
+          <button id="state-btn-nolife" type="button" aria-pressed="false" class="min-h-[36px] px-md py-xs rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm cursor-pointer">0 Lifelines</button>
+          <button id="state-btn-spectator" type="button" aria-pressed="false" class="min-h-[36px] px-md py-xs rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm cursor-pointer">Spectator</button>
+          <button id="state-btn-completed" type="button" aria-pressed="false" class="min-h-[36px] px-md py-xs rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm cursor-pointer">Completed</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Primary Sticky Bottom CTA -->
+    <footer id="sticky-host-footer" class="sticky bottom-0 z-20 bg-surface-card border-t border-outline">
+      <div class="max-w-5xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+        <div class="hidden sm:flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ready for next pairing?</span>
+          <span id="footer-remaining-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">6 unplayed players remaining</span>
+        </div>
+        <button id="next-turn-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm min-h-touch-min px-xl py-md rounded bg-primary text-on-primary hover:bg-primary-hover active:scale-[0.99] transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-50 disabled:pointer-events-none cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">casino</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Next Random Turn &amp; Toss</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Swap Player (Lifeline) Bottom-Sheet Modal -->
+  <dialog id="swap-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="swap-modal-title" class="w-full max-w-md rounded-md bg-surface-card text-on-surface-card border border-outline p-0 backdrop:bg-navy/60">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center gap-sm">
+          <h2 id="swap-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Swap Player</h2>
+          <span class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Costs 1 Lifeline</span>
+        </div>
+        <p id="swap-modal-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          Choose an unplayed teammate to step in for this turn.
+        </p>
+      </div>
+      <button id="swap-modal-close" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min -m-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="swap-teammates-list" class="p-lg flex flex-col gap-sm">
+      <!-- Populated by JS with ONLY unplayed teammates -->
+    </div>
+
+    <footer class="p-lg border-t border-outline flex items-center justify-end bg-surface">
+      <button id="swap-modal-cancel" type="button" class="min-h-touch-min px-lg py-sm rounded bg-surface-card border border-outline-strong text-on-surface font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Use Impact Player Modal -->
+  <dialog id="impact-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="impact-modal-title" class="w-full max-w-md rounded-md bg-surface-card text-on-surface-card border border-outline p-0 backdrop:bg-navy/60">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center gap-sm">
+          <h2 id="impact-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Use Impact Player</h2>
+          <span class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">1x Per Match</span>
+        </div>
+        <p id="impact-modal-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          Substitute your designated Impact Player into the active slot.
+        </p>
+      </div>
+      <button id="impact-modal-close" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min -m-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="impact-modal-body" class="p-lg flex flex-col gap-md">
+      <!-- Populated by JS -->
+    </div>
+
+    <footer class="p-lg border-t border-outline flex items-center justify-end gap-sm bg-surface">
+      <button id="impact-modal-cancel" type="button" class="min-h-touch-min px-lg py-sm rounded bg-surface-card border border-outline-strong text-on-surface font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+      <button id="impact-confirm-btn" type="button" class="min-h-touch-min px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Activate Impact</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Share Match Modal -->
+  <dialog id="share-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="share-modal-title" class="w-full max-w-md rounded-md bg-surface-card text-on-surface-card border border-outline p-0 backdrop:bg-navy/60">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="share-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Share Live Match</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Send spectator link to players on the ground.</p>
+      </div>
+      <button id="share-modal-close" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min -m-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-lg flex flex-col gap-md">
+      <div class="p-md rounded bg-surface-subtle border border-outline font-mono text-mono-sm text-on-surface break-all">
+        https://tenniscricket.app/live/sk-vs-gw-05
+      </div>
+    </div>
+    <footer class="p-lg border-t border-outline flex items-center justify-end bg-surface">
+      <button id="share-done-btn" type="button" class="min-h-touch-min px-lg py-sm rounded bg-navy text-on-navy font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Done</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const CHALLENGES = [
+        { title: 'Power Hitter', category: 'Batting', difficulty: 'Medium', rule: 'Maximum runs in 12 balls.' },
+        { title: 'Yorker King', category: 'Bowling', difficulty: 'Hard', rule: 'Land 3 consecutive yorkers inside the blockhole.' },
+        { title: 'Dhurandhar Batsman', category: 'Batting', difficulty: 'Hard', rule: 'Score 18+ runs in a single over without losing a wicket.' },
+        { title: 'One-Hand Cricket', category: 'Fun', difficulty: 'Medium', rule: 'Batter must play the entire over using only their top hand.' },
+        { title: 'Dot Ball Lock', category: 'Bowling', difficulty: 'Easy', rule: 'Bowl 3 dot balls in an over without conceding a wide.' }
+      ];
+
+      const arena = {
+        turn: 5,
+        eventsCount: 4,
+        selectedControlTeam: 'A',
+        viewMode: 'live', // 'live' | 'nolife' | 'spectator' | 'completed'
+        challengeIdx: 0,
+        tossFirstTeam: 'B',
+        teamA: {
+          name: 'Street Kings',
+          icon: 'local_fire_department',
+          lifelines: 2,
+          impactAvailable: true,
+          impactPlayer: 'Siddharth Rao',
+          activePlayer: 'Aarav Mehta',
+          unplayed: ['Rohan Patil', 'Kabir Shah', 'Devansh Joshi']
+        },
+        teamB: {
+          name: 'Gully Warriors',
+          icon: 'bolt',
+          lifelines: 2,
+          impactAvailable: true,
+          impactPlayer: 'Pranav Kulkarni',
+          activePlayer: 'Sagar Verma',
+          unplayed: ['Vikram Nair', 'Arjun Verma', 'Yash Thakur']
+        }
+      };
+
+      function renderArena() {
+        const isSpectator = arena.viewMode === 'spectator';
+        const isCompleted = arena.viewMode === 'completed';
+        const isNoLife = arena.viewMode === 'nolife';
+
+        const aLifelines = isNoLife ? 0 : arena.teamA.lifelines;
+        const bLifelines = isNoLife ? 0 : arena.teamB.lifelines;
+        const aUnplayed = isCompleted ? [] : arena.teamA.unplayed;
+        const bUnplayed = isCompleted ? [] : arena.teamB.unplayed;
+
+        // Header & Banners
+        document.getElementById('match-title-heading').textContent = arena.teamA.name + ' vs ' + arena.teamB.name;
+        document.getElementById('event-log-tab-label').textContent = 'Event Log (' + arena.eventsCount + ')';
+        document.getElementById('spectator-banner').hidden = !isSpectator;
+        document.getElementById('completed-banner').hidden = !isCompleted;
+        document.getElementById('host-controls-section').hidden = isSpectator;
+        document.getElementById('sticky-host-footer').hidden = isSpectator;
+
+        // Team A Resource Card
+        document.getElementById('team-a-name').textContent = arena.teamA.name;
+        document.getElementById('team-a-lifelines-pill').querySelector('span:last-child').textContent =
+          aLifelines + (aLifelines === 1 ? ' Lifeline Left' : ' Lifelines Left');
+        document.getElementById('team-a-unplayed-pill').textContent = aUnplayed.length + ' Unplayed';
+        const aImpactEl = document.getElementById('team-a-impact-pill');
+        aImpactEl.textContent = arena.teamA.impactAvailable ? 'Impact: Available' : 'Impact: Used';
+        aImpactEl.className = arena.teamA.impactAvailable
+          ? 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-sm'
+          : 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm';
+
+        // Team B Resource Card
+        document.getElementById('team-b-name').textContent = arena.teamB.name;
+        document.getElementById('team-b-lifelines-pill').querySelector('span:last-child').textContent =
+          bLifelines + (bLifelines === 1 ? ' Lifeline Left' : ' Lifelines Left');
+        document.getElementById('team-b-unplayed-pill').textContent = bUnplayed.length + ' Unplayed';
+        const bImpactEl = document.getElementById('team-b-impact-pill');
+        bImpactEl.textContent = arena.teamB.impactAvailable ? 'Impact: Available' : 'Impact: Used';
+        bImpactEl.className = arena.teamB.impactAvailable
+          ? 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-sm'
+          : 'inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm';
+
+        // Toss & Matchup Card
+        const firstTeamObj = arena.tossFirstTeam === 'A' ? arena.teamA : arena.teamB;
+        const firstFirstName = firstTeamObj.activePlayer.split(' ')[0];
+        document.getElementById('toss-banner-text').textContent =
+          'TOSS: ' + firstTeamObj.name + ' (' + firstFirstName + ') Plays First';
+        document.getElementById('turn-badge').textContent = 'Turn ' + arena.turn;
+
+        document.getElementById('active-a-player').textContent = arena.teamA.activePlayer;
+        document.getElementById('active-b-player').textContent = arena.teamB.activePlayer;
+
+        const aOrder = document.getElementById('active-a-order');
+        const bOrder = document.getElementById('active-b-order');
+        if (arena.tossFirstTeam === 'A') {
+          aOrder.textContent = 'Plays 1st';
+          aOrder.className = 'px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-sm';
+          bOrder.textContent = 'Plays 2nd';
+          bOrder.className = 'px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm';
+        } else {
+          aOrder.textContent = 'Plays 2nd';
+          aOrder.className = 'px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm';
+          bOrder.textContent = 'Plays 1st';
+          bOrder.className = 'px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-sm';
+        }
+
+        const ch = CHALLENGES[arena.challengeIdx % CHALLENGES.length];
+        document.getElementById('challenge-category-pill').textContent = ch.category;
+        document.getElementById('challenge-difficulty-pill').textContent = ch.difficulty;
+        document.getElementById('challenge-title').textContent = ch.title;
+        document.getElementById('challenge-rule').textContent = ch.rule;
+
+        // Host Controls Team Selector
+        const btnA = document.getElementById('ctrl-select-a');
+        const btnB = document.getElementById('ctrl-select-b');
+        btnA.setAttribute('aria-pressed', arena.selectedControlTeam === 'A' ? 'true' : 'false');
+        btnB.setAttribute('aria-pressed', arena.selectedControlTeam === 'B' ? 'true' : 'false');
+        btnA.className = arena.selectedControlTeam === 'A'
+          ? 'min-h-[40px] px-md py-xs rounded bg-navy text-on-navy font-label text-label-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'
+          : 'min-h-[40px] px-md py-xs rounded bg-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+        btnB.className = arena.selectedControlTeam === 'B'
+          ? 'min-h-[40px] px-md py-xs rounded bg-navy text-on-navy font-label text-label-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'
+          : 'min-h-[40px] px-md py-xs rounded bg-transparent text-on-surface-muted hover:text-on-surface font-label text-label-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+
+        // Swap & Impact Disabled States
+        const activeTeam = arena.selectedControlTeam === 'A' ? arena.teamA : arena.teamB;
+        const activeLifelines = arena.selectedControlTeam === 'A' ? aLifelines : bLifelines;
+        const activeUnplayed = arena.selectedControlTeam === 'A' ? aUnplayed : bUnplayed;
+
+        const swapBtn = document.getElementById('swap-player-btn');
+        const impactBtn = document.getElementById('impact-player-btn');
+        const helper = document.getElementById('swap-disabled-helper');
+        const reason = document.getElementById('swap-disabled-reason');
+
+        const swapDisabled = activeLifelines <= 0 || activeUnplayed.length === 0 || isCompleted;
+        swapBtn.disabled = swapDisabled;
+        if (swapDisabled) {
+          helper.hidden = false;
+          reason.textContent = activeLifelines <= 0
+            ? 'Swap Player disabled: 0 Swap Lifelines remaining for ' + activeTeam.name + '.'
+            : 'Swap Player disabled: 0 unplayed players remaining for ' + activeTeam.name + '.';
+        } else {
+          helper.hidden = true;
+        }
+
+        impactBtn.disabled = !activeTeam.impactAvailable || isCompleted;
+        document.getElementById('next-turn-btn').disabled = isCompleted;
+
+        const totalRemaining = aUnplayed.length + bUnplayed.length;
+        document.getElementById('footer-remaining-summary').textContent =
+          totalRemaining + ' unplayed players remaining';
+      }
+
+      // Team control tabs
+      document.getElementById('ctrl-select-a').addEventListener('click', () => {
+        arena.selectedControlTeam = 'A';
+        renderArena();
+      });
+      document.getElementById('ctrl-select-b').addEventListener('click', () => {
+        arena.selectedControlTeam = 'B';
+        renderArena();
+      });
+
+      // State preview buttons
+      const stateBtns = {
+        live: document.getElementById('state-btn-live'),
+        nolife: document.getElementById('state-btn-nolife'),
+        spectator: document.getElementById('state-btn-spectator'),
+        completed: document.getElementById('state-btn-completed')
+      };
+      Object.keys(stateBtns).forEach((mode) => {
+        stateBtns[mode].addEventListener('click', () => {
+          arena.viewMode = mode;
+          Object.keys(stateBtns).forEach((k) => {
+            const active = k === mode;
+            stateBtns[k].setAttribute('aria-pressed', active ? 'true' : 'false');
+            stateBtns[k].className = active
+              ? 'min-h-[36px] px-md py-xs rounded-full bg-navy text-on-navy font-label text-label-sm cursor-pointer'
+              : 'min-h-[36px] px-md py-xs rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm cursor-pointer';
+          });
+          renderArena();
+        });
+      });
+
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        stateBtns.live.click();
+      });
+
+      // Next Random Turn & Toss
+      document.getElementById('next-turn-btn').addEventListener('click', () => {
+        if (arena.teamA.unplayed.length === 0 || arena.teamB.unplayed.length === 0) {
+          stateBtns.completed.click();
+          return;
+        }
+        arena.turn += 1;
+        arena.eventsCount += 1;
+        arena.challengeIdx += 1;
+        arena.tossFirstTeam = arena.tossFirstTeam === 'A' ? 'B' : 'A';
+        arena.teamA.activePlayer = arena.teamA.unplayed.shift();
+        arena.teamB.activePlayer = arena.teamB.unplayed.shift();
+        renderArena();
+      });
+
+      // Swap Player Modal
+      const swapModal = document.getElementById('swap-modal');
+      document.getElementById('swap-player-btn').addEventListener('click', () => {
+        const team = arena.selectedControlTeam === 'A' ? arena.teamA : arena.teamB;
+        const list = document.getElementById('swap-teammates-list');
+        list.innerHTML = '';
+        team.unplayed.forEach((player, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'min-h-touch-min w-full px-lg py-sm rounded border border-outline-strong bg-surface-card hover:border-navy hover:bg-surface-subtle flex items-center justify-between gap-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+          btn.innerHTML =
+            '<span class="font-title text-title-md text-on-surface">' + player + '</span>' +
+            '<span class="font-label text-label-sm text-primary">Swap In</span>';
+          btn.addEventListener('click', () => {
+            const prev = team.activePlayer;
+            team.activePlayer = player;
+            team.unplayed.splice(idx, 1, prev);
+            team.lifelines = Math.max(0, team.lifelines - 1);
+            swapModal.close();
+            renderArena();
+          });
+          list.appendChild(btn);
+        });
+        swapModal.showModal();
+      });
+      document.getElementById('swap-modal-close').addEventListener('click', () => swapModal.close());
+      document.getElementById('swap-modal-cancel').addEventListener('click', () => swapModal.close());
+
+      // Impact Player Modal
+      const impactModal = document.getElementById('impact-modal');
+      document.getElementById('impact-player-btn').addEventListener('click', () => {
+        const team = arena.selectedControlTeam === 'A' ? arena.teamA : arena.teamB;
+        document.getElementById('impact-modal-body').innerHTML =
+          '<div class="p-md rounded bg-secondary-container border border-secondary/30 flex items-center justify-between gap-md">' +
+            '<div>' +
+              '<span class="font-label text-label-sm text-on-secondary-container uppercase block">Designated Impact Player</span>' +
+              '<span class="font-title text-title-md text-on-secondary-container">' + team.impactPlayer + '</span>' +
+            '</div>' +
+            '<span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">bolt</span>' +
+          '</div>' +
+          '<p class="font-body text-body-sm text-on-surface-muted">Replaces <strong>' + team.activePlayer + '</strong> for this turn.</p>';
+        impactModal.showModal();
+      });
+      document.getElementById('impact-confirm-btn').addEventListener('click', () => {
+        const team = arena.selectedControlTeam === 'A' ? arena.teamA : arena.teamB;
+        team.activePlayer = team.impactPlayer + ' (Impact)';
+        team.impactAvailable = false;
+        impactModal.close();
+        renderArena();
+      });
+      document.getElementById('impact-modal-close').addEventListener('click', () => impactModal.close());
+      document.getElementById('impact-modal-cancel').addEventListener('click', () => impactModal.close());
+
+      // Share Modal
+      const shareModal = document.getElementById('share-modal');
+      document.getElementById('share-match-btn').addEventListener('click', () => shareModal.showModal());
+      document.getElementById('share-modal-close').addEventListener('click', () => shareModal.close());
+      document.getElementById('share-done-btn').addEventListener('click', () => shareModal.close());
+
+      // Sub-nav tabs
+      document.getElementById('tab-event-log').addEventListener('click', () => {
+        document.getElementById('event-log-notice').hidden = false;
+      });
+      document.getElementById('tab-live-arena').addEventListener('click', () => {
+        document.getElementById('event-log-notice').hidden = true;
+      });
+      document.getElementById('dismiss-log-notice').addEventListener('click', () => {
+        document.getElementById('event-log-notice').hidden = true;
+      });
+
+      renderArena();
+    })();
+  </script>
+
+
+</body></html>

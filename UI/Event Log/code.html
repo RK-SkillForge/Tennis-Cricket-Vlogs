@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Log — Tennis Cricket Challenges</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4D7C0F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3E6A00',
+        'primary-container': '#ECFCCB',
+        'on-primary-container': '#1E3700',
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'navy-hover': '#1F314D',
+        'navy-muted': '#9AACCE',
+        'secondary': '#EA580C',
+        'on-secondary': '#370E00',
+        'secondary-container': '#FFEDE7',
+        'on-secondary-container': '#7F2B00',
+        'live-lime': '#84CC16',
+        'on-live-lime': '#0F2000',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'crimson': '#DC2626',
+        'on-crimson': '#FFFFFF',
+        'crimson-soft': '#FEF2F2',
+        'on-crimson-soft': '#7F1D1D',
+        'amber-soft': '#FFF7ED',
+        'on-amber-soft': '#7C2D12',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'drawer-toggle': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar & Sub-Navigation (Exact Phase 2 Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-navy text-on-navy border-b border-navy-hover">
+      <div class="max-w-5xl mx-auto px-lg py-sm flex items-center justify-between gap-sm min-h-[60px]">
+        <!-- Left: LIVE status dot + Match Title -->
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-navy-hover border border-live-lime/40 shrink-0">
+            <span class="inline-block w-sm h-sm rounded-full bg-live-lime" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-live-lime uppercase tracking-wider">LIVE</span>
+          </div>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-navy truncate">
+            Street Kings vs Gully Warriors
+          </h1>
+        </div>
+
+        <!-- Right: Support / Community Button + Share Match -->
+        <div class="flex items-center gap-xs shrink-0">
+          <button id="open-community-btn" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Support and Community" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min rounded bg-navy-hover text-on-navy border border-navy-muted/30 hover:border-navy-muted transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+          </button>
+
+          <button id="share-match-btn" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Share Match" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min rounded bg-navy-hover text-on-navy border border-navy-muted/30 hover:border-navy-muted transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented 2-Tab Sub-Navigation (Event Log Active) -->
+      <nav aria-label="Match Sections" class="bg-navy-hover/70 border-t border-navy-muted/20">
+        <div class="max-w-5xl mx-auto px-lg grid grid-cols-2">
+          <a href="../live-match-arena/LiveMatchArena.html" aria-selected="false" class="min-h-touch-min flex items-center justify-center gap-xs border-b-2 border-transparent text-navy-muted hover:text-on-navy font-label text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_cricket</span>
+            <span data-design-text-token="label-md">Live Arena</span>
+          </a>
+
+          <button id="tab-event-log" type="button" aria-selected="true" class="min-h-touch-min flex items-center justify-center gap-xs border-b-2 border-live-lime text-on-navy font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span id="event-log-tab-label" data-design-text-token="label-md" class="tabular-nums">Event Log (4)</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-lg py-lg pb-2xl flex flex-col gap-lg">
+
+      <!-- Compact Live Sync Strip -->
+      <section aria-label="Live Sync Status" class="bg-surface-card border border-outline rounded-md px-lg py-sm flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="inline-block w-sm h-sm rounded-full bg-live-lime shrink-0" aria-hidden="true"></span>
+          <span id="sync-status-text" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Live • Auto-updating</span>
+        </div>
+
+        <button id="refresh-log-btn" type="button" class="inline-flex items-center justify-center gap-xs min-h-touch-min px-md py-sm rounded bg-surface-subtle text-on-surface border border-outline-strong hover:bg-outline transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy cursor-pointer">
+          <span id="refresh-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Refresh</span>
+        </button>
+      </section>
+
+      <!-- Event Filter Pills (48px+ Touch Targets) -->
+      <section aria-label="Filter Events" class="flex flex-wrap items-center justify-between gap-sm">
+        <div id="event-filter-pills" class="flex flex-wrap items-center gap-xs" role="group" aria-label="Event categories">
+          <!-- Populated by JS -->
+        </div>
+
+        <button id="toggle-empty-preview-btn" type="button" class="min-h-touch-min px-md py-sm rounded-full bg-surface-card text-on-surface-muted border border-outline-strong hover:text-on-surface font-label text-label-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          Preview Empty State
+        </button>
+      </section>
+
+      <!-- Chronological Event Timeline -->
+      <section id="timeline-section" aria-label="Match Event Timeline" class="relative pl-lg border-l-2 border-outline-strong flex flex-col gap-md">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- Empty State Card -->
+      <section id="empty-log-state" hidden class="bg-surface-card border border-outline rounded-md p-xl text-center flex flex-col items-center gap-md">
+        <div class="w-[48px] h-[48px] rounded-full bg-surface-subtle border border-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-on-surface-muted" aria-hidden="true">event_note</span>
+        </div>
+        <div class="flex flex-col gap-xs max-w-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No match events yet</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            No match events yet. Start the toss or pick the first turn in Live Arena.
+          </p>
+        </div>
+        <a href="../live-match-arena/LiveMatchArena.html" class="inline-flex items-center justify-center gap-sm min-h-touch-min px-xl py-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <span>Go to Live Arena</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Community & Voluntary Support Bottom Sheet / Modal -->
+  <dialog id="community-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="community-modal-title" class="w-full max-w-md rounded-md bg-surface-card text-on-surface-card border border-outline p-0 backdrop:bg-navy/60">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="community-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Community &amp; Support</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Connect with players &amp; support the app</p>
+      </div>
+      <button id="community-modal-close" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min -m-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="p-lg flex flex-col gap-lg">
+      <!-- Prominent WhatsApp Community Card -->
+      <div class="bg-navy text-on-navy rounded-md p-lg flex flex-col gap-md">
+        <div class="flex items-center gap-md">
+          <div class="w-[40px] h-[40px] rounded-full bg-live-lime text-on-live-lime flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.05C17.51 16.73 16.36 17.35 15.79 17.43C15.27 17.51 14.61 17.54 13.89 17.31C13.45 17.17 12.89 16.98 12.17 16.67C9.15 15.37 7.18 12.33 7.03 12.13C6.88 11.93 5.8 10.5 5.8 9.02C5.8 7.54 6.57 6.81 6.85 6.51C7.13 6.21 7.46 6.13 7.66 6.13C7.86 6.13 8.07 6.13 8.25 6.14C8.44 6.15 8.69 6.07 8.94 6.67C9.2 7.29 9.82 8.79 9.89 8.94C9.97 9.09 10.02 9.27 9.92 9.47C9.82 9.67 9.77 9.79 9.62 9.97C9.47 10.14 9.3 10.35 9.17 10.48C9.02 10.63 8.86 10.79 9.04 11.09C9.22 11.39 9.84 12.4 10.75 13.21C11.93 14.26 12.92 14.59 13.22 14.74C13.52 14.89 13.7 14.86 13.87 14.66C14.05 14.46 14.63 13.78 14.83 13.48C15.03 13.18 15.23 13.23 15.51 13.33C15.79 13.43 17.28 14.17 17.58 14.32C17.88 14.47 18.08 14.54 18.15 14.67C18.23 14.79 18.23 15.37 17.75 16.05Z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-navy">Join Our Tennis Cricket Community</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Weekend turf fixtures, rule ideas &amp; match highlights</p>
+          </div>
+        </div>
+
+        <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-sm min-h-touch-min px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy">
+          <span data-design-text-token="label-lg">Open WhatsApp Group</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+
+      <!-- Social Links Row: YouTube & Instagram -->
+      <div class="grid grid-cols-2 gap-sm">
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-sm min-h-touch-min px-md py-sm rounded bg-surface-card border border-outline-strong text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <span class="material-symbols-outlined text-[20px] text-error" aria-hidden="true">smart_display</span>
+          <span data-design-text-token="label-md">YouTube</span>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-sm min-h-touch-min px-md py-sm rounded bg-surface-card border border-outline-strong text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-md">Instagram</span>
+        </a>
+      </div>
+
+      <!-- Voluntary UPI Support Card -->
+      <div class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voluntary UPI Support</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy bg-surface-card px-sm py-xs rounded border border-outline inline-block">tenniscricket@upi</span>
+          </div>
+
+          <!-- Clean QR Display Box -->
+          <div class="w-[72px] h-[72px] rounded bg-surface-card border border-outline p-xs flex items-center justify-center shrink-0" aria-label="UPI QR Code">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="7" height="7" stroke="#0B1F3A" stroke-width="2"></rect>
+              <rect x="4.5" y="4.5" width="2" height="2" fill="#0B1F3A"></rect>
+              <rect x="15" y="2" width="7" height="7" stroke="#0B1F3A" stroke-width="2"></rect>
+              <rect x="17.5" y="4.5" width="2" height="2" fill="#0B1F3A"></rect>
+              <rect x="2" y="15" width="7" height="7" stroke="#0B1F3A" stroke-width="2"></rect>
+              <rect x="4.5" y="17.5" width="2" height="2" fill="#0B1F3A"></rect>
+              <rect x="11" y="11" width="3" height="3" fill="#0B1F3A"></rect>
+              <rect x="15" y="15" width="3" height="3" fill="#4D7C0F"></rect>
+              <rect x="19" y="15" width="3" height="3" fill="#0B1F3A"></rect>
+              <rect x="15" y="19" width="3" height="3" fill="#0B1F3A"></rect>
+              <rect x="19" y="19" width="3" height="3" fill="#EA580C"></rect>
+              <rect x="11" y="4" width="2" height="5" fill="#0B1F3A"></rect>
+              <rect x="4" y="11" width="5" height="2" fill="#0B1F3A"></rect>
+            </svg>
+          </div>
+        </div>
+
+        <button id="copy-upi-btn" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-touch-min px-lg py-sm rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle font-label text-label-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+          <span id="copy-upi-label" data-design-text-token="label-lg">Copy UPI ID</span>
+        </button>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center text-pretty">
+          Voluntary support to keep the platform free. No in-app payments.
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Share Match Modal -->
+  <dialog id="share-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="share-modal-title" class="w-full max-w-md rounded-md bg-surface-card text-on-surface-card border border-outline p-0 backdrop:bg-navy/60">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="share-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Share Live Match</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Send spectator link to players on the ground.</p>
+      </div>
+      <button id="share-modal-close" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min -m-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-lg flex flex-col gap-md">
+      <div class="p-md rounded bg-surface-subtle border border-outline font-mono text-mono-sm text-on-surface break-all">
+        https://tenniscricket.app/live/sk-vs-gw-05
+      </div>
+    </div>
+    <footer class="p-lg border-t border-outline flex items-center justify-end bg-surface">
+      <button id="share-done-btn" type="button" class="min-h-touch-min px-lg py-sm rounded bg-navy text-on-navy font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Done</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const FILTERS = ['All', 'Turns & Toss', 'Swaps', 'Impact'];
+      const EVENTS = [
+        {
+          id: 1,
+          type: 'TURN_SELECTED',
+          filterGroup: 'Turns & Toss',
+          badge: 'TURN SELECTED',
+          badgeClass: 'bg-primary-container text-on-primary-container border border-primary/20',
+          time: '10:24 AM',
+          title: 'Aarav Mehta vs Sagar Verma',
+          detail: 'Challenge: Power Hitter • First to Play: Gully Warriors'
+        },
+        {
+          id: 2,
+          type: 'LIFELINE_SWAP',
+          filterGroup: 'Swaps',
+          badge: 'LIFELINE SWAP',
+          badgeClass: 'bg-secondary-container text-on-secondary-container border border-secondary/30',
+          time: '10:19 AM',
+          title: 'Street Kings used 1 Lifeline',
+          detail: 'Swapped Out: Rohan Patil → In: Kabir Shah • Remaining: 1 Lifeline'
+        },
+        {
+          id: 3,
+          type: 'IMPACT_PLAYER_USED',
+          filterGroup: 'Impact',
+          badge: 'IMPACT PLAYER',
+          badgeClass: 'bg-secondary-container text-on-secondary-container border border-secondary/30',
+          time: '10:15 AM',
+          title: 'Gully Warriors deployed Impact Player',
+          detail: 'Pranav Kulkarni replaced Arjun Verma'
+        },
+        {
+          id: 4,
+          type: 'TOSS_COMPLETED',
+          filterGroup: 'Turns & Toss',
+          badge: 'TOSS COMPLETED',
+          badgeClass: 'bg-navy text-on-navy',
+          time: '10:11 AM',
+          title: 'First-Turn Toss Won by Gully Warriors',
+          detail: 'Gully Warriors elected to play first on Turn 1'
+        }
+      ];
+
+      let activeFilter = 'All';
+      let forceEmpty = false;
+
+      function renderFilters() {
+        const container = document.getElementById('event-filter-pills');
+        container.innerHTML = '';
+        FILTERS.forEach((f) => {
+          const active = f === activeFilter;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-h-touch-min px-lg py-sm rounded-full bg-navy text-on-navy border border-navy font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'
+            : 'min-h-touch-min px-lg py-sm rounded-full bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+          btn.textContent = f;
+          btn.addEventListener('click', () => {
+            activeFilter = f;
+            renderFilters();
+            renderTimeline();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderTimeline() {
+        const timeline = document.getElementById('timeline-section');
+        const empty = document.getElementById('empty-log-state');
+
+        const filtered = forceEmpty
+          ? []
+          : EVENTS.filter((ev) => activeFilter === 'All' || ev.filterGroup === activeFilter);
+
+        timeline.innerHTML = '';
+        timeline.hidden = filtered.length === 0;
+        empty.hidden = filtered.length > 0;
+
+        filtered.forEach((ev) => {
+          const article = document.createElement('article');
+          article.className = 'relative bg-surface-card border border-outline rounded-md p-lg flex flex-col gap-sm';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-sm';
+          header.innerHTML =
+            '<span class="px-sm py-xs rounded-full font-label text-label-sm ' + ev.badgeClass + '">' + ev.badge + '</span>' +
+            '<time class="font-mono text-mono-sm text-on-surface-muted tabular-nums">' + ev.time + '</time>';
+
+          const title = document.createElement('h2');
+          title.className = 'font-title text-title-md text-on-surface';
+          title.textContent = ev.title;
+
+          const detail = document.createElement('p');
+          detail.className = 'font-body text-body-sm text-on-surface-muted';
+          detail.textContent = ev.detail;
+
+          article.appendChild(header);
+          article.appendChild(title);
+          article.appendChild(detail);
+          timeline.appendChild(article);
+        });
+      }
+
+      document.getElementById('toggle-empty-preview-btn').addEventListener('click', (e) => {
+        forceEmpty = !forceEmpty;
+        e.target.textContent = forceEmpty ? 'Show Match Events' : 'Preview Empty State';
+        renderTimeline();
+      });
+
+      document.getElementById('refresh-log-btn').addEventListener('click', () => {
+        const status = document.getElementById('sync-status-text');
+        status.textContent = 'Synced just now';
+        setTimeout(() => {
+          status.textContent = 'Live • Auto-updating';
+        }, 1800);
+      });
+
+      // Community & Support Modal
+      const communityModal = document.getElementById('community-modal');
+      document.getElementById('open-community-btn').addEventListener('click', () => communityModal.showModal());
+      document.getElementById('community-modal-close').addEventListener('click', () => communityModal.close());
+
+      // Copy UPI ID
+      document.getElementById('copy-upi-btn').addEventListener('click', () => {
+        const label = document.getElementById('copy-upi-label');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('tenniscricket@upi');
+          }
+        } catch (e) {}
+        label.textContent = 'Copied!';
+        setTimeout(() => {
+          label.textContent = 'Copy UPI ID';
+        }, 2000);
+      });
+
+      // Share Modal
+      const shareModal = document.getElementById('share-modal');
+      document.getElementById('share-match-btn').addEventListener('click', () => shareModal.showModal());
+      document.getElementById('share-modal-close').addEventListener('click', () => shareModal.close());
+      document.getElementById('share-done-btn').addEventListener('click', () => shareModal.close());
+
+      renderFilters();
+      renderTimeline();
+    })();
+  </script>
+
+
+</body></html>

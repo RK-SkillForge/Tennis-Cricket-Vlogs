@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community &amp; Voluntary Support — Tennis Cricket Challenges</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4D7C0F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3E6A00',
+        'primary-container': '#ECFCCB',
+        'on-primary-container': '#1E3700',
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'navy-hover': '#1F314D',
+        'navy-muted': '#9AACCE',
+        'secondary': '#EA580C',
+        'on-secondary': '#370E00',
+        'secondary-container': '#FFEDE7',
+        'on-secondary-container': '#7F2B00',
+        'live-lime': '#84CC16',
+        'on-live-lime': '#0F2000',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'crimson': '#DC2626',
+        'on-crimson': '#FFFFFF',
+        'crimson-soft': '#FEF2F2',
+        'on-crimson-soft': '#7F1D1D',
+        'amber-soft': '#FFF7ED',
+        'on-amber-soft': '#7C2D12',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'drawer-toggle': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <section class="w-full max-w-[390px] bg-surface-card text-on-surface-card border border-outline rounded-md overflow-hidden">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Community &amp; Support</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Connect with players &amp; support the app</p>
+      </div>
+      <button type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min -m-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="p-lg flex flex-col gap-lg">
+      <!-- Prominent WhatsApp Community Card -->
+      <div class="bg-navy text-on-navy rounded-md p-lg flex flex-col gap-md">
+        <div class="flex items-center gap-md">
+          <div class="w-[40px] h-[40px] rounded-full bg-live-lime text-on-live-lime flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.75 16.05C17.51 16.73 16.36 17.35 15.79 17.43C15.27 17.51 14.61 17.54 13.89 17.31C13.45 17.17 12.89 16.98 12.17 16.67C9.15 15.37 7.18 12.33 7.03 12.13C6.88 11.93 5.8 10.5 5.8 9.02C5.8 7.54 6.57 6.81 6.85 6.51C7.13 6.21 7.46 6.13 7.66 6.13C7.86 6.13 8.07 6.13 8.25 6.14C8.44 6.15 8.69 6.07 8.94 6.67C9.2 7.29 9.82 8.79 9.89 8.94C9.97 9.09 10.02 9.27 9.92 9.47C9.82 9.67 9.77 9.79 9.62 9.97C9.47 10.14 9.3 10.35 9.17 10.48C9.02 10.63 8.86 10.79 9.04 11.09C9.22 11.39 9.84 12.4 10.75 13.21C11.93 14.26 12.92 14.59 13.22 14.74C13.52 14.89 13.7 14.86 13.87 14.66C14.05 14.46 14.63 13.78 14.83 13.48C15.03 13.18 15.23 13.23 15.51 13.33C15.79 13.43 17.28 14.17 17.58 14.32C17.88 14.47 18.08 14.54 18.15 14.67C18.23 14.79 18.23 15.37 17.75 16.05Z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-navy">Join Our Tennis Cricket Community</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Weekend turf fixtures, rule ideas &amp; match highlights</p>
+          </div>
+        </div>
+
+        <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-sm min-h-touch-min px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy">
+          <span data-design-text-token="label-lg">Open WhatsApp Group</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+
+      <!-- Social Links Row -->
+      <div class="grid grid-cols-2 gap-sm">
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-sm min-h-touch-min px-md py-sm rounded bg-surface-card border border-outline-strong text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <span class="material-symbols-outlined text-[20px] text-error" aria-hidden="true">smart_display</span>
+          <span data-design-text-token="label-md">YouTube</span>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-sm min-h-touch-min px-md py-sm rounded bg-surface-card border border-outline-strong text-on-surface hover:bg-surface-subtle font-label text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-md">Instagram</span>
+        </a>
+      </div>
+
+      <!-- Voluntary UPI Support Card -->
+      <div class="bg-surface border border-outline rounded-md p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Voluntary UPI Support</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy bg-surface-card px-sm py-xs rounded border border-outline inline-block">tenniscricket@upi</span>
+          </div>
+
+          <div class="w-[72px] h-[72px] rounded bg-surface-card border border-outline p-xs flex items-center justify-center shrink-0" aria-label="UPI QR Code">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="7" height="7" stroke="#0B1F3A" stroke-width="2"></rect>
+              <rect x="4.5" y="4.5" width="2" height="2" fill="#0B1F3A"></rect>
+              <rect x="15" y="2" width="7" height="7" stroke="#0B1F3A" stroke-width="2"></rect>
+              <rect x="17.5" y="4.5" width="2" height="2" fill="#0B1F3A"></rect>
+              <rect x="2" y="15" width="7" height="7" stroke="#0B1F3A" stroke-width="2"></rect>
+              <rect x="4.5" y="17.5" width="2" height="2" fill="#0B1F3A"></rect>
+              <rect x="11" y="11" width="3" height="3" fill="#0B1F3A"></rect>
+              <rect x="15" y="15" width="3" height="3" fill="#4D7C0F"></rect>
+              <rect x="19" y="15" width="3" height="3" fill="#0B1F3A"></rect>
+              <rect x="15" y="19" width="3" height="3" fill="#0B1F3A"></rect>
+              <rect x="19" y="19" width="3" height="3" fill="#EA580C"></rect>
+              <rect x="11" y="4" width="2" height="5" fill="#0B1F3A"></rect>
+              <rect x="4" y="11" width="5" height="2" fill="#0B1F3A"></rect>
+            </svg>
+          </div>
+        </div>
+
+        <button id="block-copy-upi-btn" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-touch-min px-lg py-sm rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle font-label text-label-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+          <span id="block-copy-upi-label" data-design-text-token="label-lg">Copy UPI ID</span>
+        </button>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center text-pretty">
+          Voluntary support to keep the platform free. No in-app payments.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      document.getElementById('block-copy-upi-btn').addEventListener('click', function () {
+        var label = document.getElementById('block-copy-upi-label');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('tenniscricket@upi');
+          }
+        } catch (e) {}
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+          label.textContent = 'Copy UPI ID';
+        }, 2000);
+      });
+    })();
+  </script>
+
+
+</body></html>

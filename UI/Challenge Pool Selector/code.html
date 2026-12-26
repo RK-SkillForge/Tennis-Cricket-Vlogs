@@ -1,0 +1,603 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Challenge Pool Selector — Tennis Cricket Challenges</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4D7C0F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3E6A00',
+        'primary-container': '#ECFCCB',
+        'on-primary-container': '#1E3700',
+        'navy': '#0B1F3A',
+        'on-navy': '#FFFFFF',
+        'navy-hover': '#1F314D',
+        'navy-muted': '#9AACCE',
+        'secondary': '#EA580C',
+        'on-secondary': '#370E00',
+        'secondary-container': '#FFEDE7',
+        'on-secondary-container': '#7F2B00',
+        'live-lime': '#84CC16',
+        'on-live-lime': '#0F2000',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'crimson': '#DC2626',
+        'on-crimson': '#FFFFFF',
+        'crimson-soft': '#FEF2F2',
+        'on-crimson-soft': '#7F1D1D',
+        'amber-soft': '#FFF7ED',
+        'on-amber-soft': '#7C2D12',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'drawer-toggle': '200ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar (Shared Shell — Exact Parity) -->
+    <header class="sticky top-0 z-30 bg-navy text-on-navy border-b border-navy-hover">
+      <div class="max-w-5xl mx-auto px-lg py-sm flex items-center justify-between gap-sm min-h-[60px]">
+        <!-- Left: Logo Mark + Brand -->
+        <a href="../match-team-setup/MatchTeamSetup.html" class="flex items-center gap-md min-h-touch-min focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy rounded">
+          <div class="w-[36px] h-[36px] rounded bg-navy-hover border border-navy-muted/30 flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" fill="#84CC16" stroke="#FFFFFF" stroke-width="1.5"></circle>
+              <path d="M7.5 5.5C9.8 8.5 9.8 15.5 7.5 18.5" stroke="#0B1F3A" stroke-width="1.6" stroke-linecap="round"></path>
+              <path d="M16.5 5.5C14.2 8.5 14.2 15.5 16.5 18.5" stroke="#0B1F3A" stroke-width="1.6" stroke-linecap="round"></path>
+              <circle cx="18.5" cy="5.5" r="2.5" fill="#EA580C"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-navy leading-tight">Tennis Cricket</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted uppercase tracking-wider">Challenges</span>
+          </div>
+        </a>
+
+        <!-- Right: Schedule Toggle + Support/Community -->
+        <div class="flex items-center gap-xs">
+          <a href="../match-team-setup/MatchTeamSetup.html" class="inline-flex items-center gap-xs min-h-touch-min px-md py-sm rounded bg-navy-hover text-on-navy border border-navy-muted/30 hover:border-navy-muted transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Schedule</span>
+          </a>
+
+          <button id="support-btn" type="button" aria-label="Support and Community" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min rounded bg-navy-hover text-on-navy border border-navy-muted/30 hover:border-navy-muted transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step Progress Strip -->
+      <div class="bg-navy-hover/60 border-t border-navy-muted/20">
+        <div class="max-w-5xl mx-auto px-lg py-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="inline-block w-[8px] h-[8px] rounded-full bg-live-lime" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-navy">Step 2 of 2: Challenge Pool Selector</span>
+          </div>
+          <span id="header-matchup-tag" data-design-text-token="label-sm" class="font-label text-label-sm text-navy-muted tabular-nums">Street Kings vs Gully Warriors</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-lg py-xl pb-[104px] flex flex-col gap-lg">
+
+      <!-- Page Heading + Add Custom Challenge CTA -->
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Select Match Challenges</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Pick which challenges enter the live match deck. Filter by skill or add your own ground rules.
+          </p>
+        </div>
+
+        <button id="open-custom-modal-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs min-h-touch-min px-lg py-sm rounded bg-navy text-on-navy hover:bg-navy-hover active:scale-[0.99] transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Custom Challenge</span>
+        </button>
+      </section>
+
+      <!-- Search & Filter Bar Card -->
+      <section class="bg-surface-card border border-outline rounded-md p-lg flex flex-col gap-md">
+        <!-- Search Input -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+          <span class="sr-only">Search challenges</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-md pointer-events-none">search</span>
+            <input id="challenge-search-input" type="search" placeholder="Search challenges by name or rule..." class="min-h-touch-min w-full rounded border border-outline-strong bg-surface-card pl-[40px] pr-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Category Pills -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Category</span>
+          <div id="category-pills" class="flex flex-wrap items-center gap-xs" role="group" aria-label="Filter by category">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Difficulty Pills + Quick Actions -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md pt-sm border-t border-outline">
+          <div class="flex flex-wrap items-center gap-xs" role="group" aria-label="Filter by difficulty">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider mr-xs">Difficulty:</span>
+            <div id="difficulty-pills" class="flex flex-wrap items-center gap-xs">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <button id="select-all-btn" type="button" class="min-h-[40px] px-md py-xs rounded bg-surface-subtle text-on-surface border border-outline-strong hover:bg-outline font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+              <span data-design-text-token="label-md" class="tabular-nums">Select All (20)</span>
+            </button>
+            <button id="clear-all-btn" type="button" class="min-h-[40px] px-md py-xs rounded bg-surface-card text-on-surface-muted border border-outline-strong hover:text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+              <span data-design-text-token="label-md">Clear</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pool Status Bar -->
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="inline-block w-[8px] h-[8px] rounded-full bg-live-lime" aria-hidden="true"></span>
+          <span id="pool-count-text" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">20 of 20 Challenges Selected</span>
+        </div>
+        <span id="filter-showing-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Showing 20</span>
+      </div>
+
+      <!-- Validation Hint if 0 Selected -->
+      <p id="pool-validation" role="alert" hidden class="px-md py-sm rounded bg-error-container text-on-error-container font-body text-body-sm flex items-center gap-xs">
+        <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+        <span>Select at least 1 challenge to start the match.</span>
+      </p>
+
+      <!-- 20 Challenges Checklist Grid -->
+      <section id="challenges-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md" aria-label="Challenge Pool">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- Empty Search State -->
+      <div id="empty-search-state" hidden class="bg-surface-card border border-outline rounded-md p-xl text-center flex flex-col items-center gap-sm">
+        <span class="material-symbols-outlined text-[32px] text-on-surface-muted" aria-hidden="true">filter_alt_off</span>
+        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No matching challenges</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Try clearing your search or switching category filters.</p>
+      </div>
+
+    </main>
+
+    <!-- Sticky Bottom CTA Bar -->
+    <footer class="sticky bottom-0 z-20 bg-surface-card border-t border-outline">
+      <div class="max-w-5xl mx-auto px-lg py-md flex items-center justify-between gap-sm sm:gap-md">
+        <a href="../match-team-setup/MatchTeamSetup.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs min-h-touch-min px-md sm:px-lg py-md rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle active:scale-[0.99] transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Teams</span>
+        </a>
+
+        <button id="start-match-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-sm min-h-touch-min px-lg sm:px-xl py-md rounded bg-primary text-on-primary hover:bg-primary-hover active:scale-[0.99] transition-colors duration-tap-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Start Match</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sports_cricket</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add Custom Challenge Modal -->
+  <dialog id="custom-challenge-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="custom-modal-title" aria-describedby="custom-modal-desc" class="w-full max-w-md rounded-md bg-surface-card text-on-surface-card border border-outline p-0 backdrop:bg-navy/60">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="custom-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Add Custom Challenge</h2>
+        <p id="custom-modal-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Create a house rule for today’s match.</p>
+      </div>
+      <button id="custom-modal-close" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min -m-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="custom-challenge-form" class="p-lg flex flex-col gap-md">
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Challenge Name</span>
+        <input id="custom-name-input" type="text" required maxlength="36" placeholder="e.g. Rooftop Six Bonus" class="min-h-touch-min w-full rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+      </label>
+
+      <div class="grid grid-cols-2 gap-md">
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Category</span>
+          <select id="custom-category-select" class="min-h-touch-min w-full rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+            <option value="Batting">Batting</option>
+            <option value="Bowling">Bowling</option>
+            <option value="Power">Power</option>
+            <option value="Fielding">Fielding</option>
+            <option value="Fun">Fun</option>
+            <option value="Team">Team</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Difficulty</span>
+          <select id="custom-difficulty-select" class="min-h-touch-min w-full rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none">
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Rule / Example</span>
+        <textarea id="custom-rule-input" rows="2" required maxlength="110" placeholder="e.g. Hit a clean six over straight boundary to earn +2 bonus runs." class="w-full rounded border border-outline-strong bg-surface-card px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-navy focus:ring-2 focus:ring-navy/20 focus:outline-none"></textarea>
+      </label>
+
+      <footer class="pt-md border-t border-outline flex items-center justify-end gap-sm">
+        <button id="custom-modal-cancel" type="button" class="min-h-touch-min px-lg py-sm rounded bg-surface-card border border-outline-strong text-on-surface font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="min-h-touch-min px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Add Challenge</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Support / Community Modal -->
+  <dialog id="support-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="support-modal-title" class="w-full max-w-md rounded-md bg-surface-card text-on-surface-card border border-outline p-0 backdrop:bg-navy/60">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div>
+        <h2 id="support-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Support &amp; Community</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Challenge Pool Guide</p>
+      </div>
+      <button id="support-close-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min -m-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-lg flex flex-col gap-md">
+      <div class="p-md rounded bg-surface-subtle border border-outline flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Balancing Difficulty</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          Keep a mix of Easy, Medium, and Hard challenges active so both innings stay competitive on short tennis-ball boundaries.
+        </p>
+      </div>
+    </div>
+    <footer class="p-lg border-t border-outline flex items-center justify-end bg-surface">
+      <button id="support-done-btn" type="button" class="min-h-touch-min px-lg py-sm rounded bg-navy text-on-navy font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Got It</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Phase 1 Match Ready Confirmation Toast/Dialog -->
+  <dialog id="match-ready-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="ready-modal-title" class="w-full max-w-md rounded-md bg-surface-card text-on-surface-card border border-outline p-0 backdrop:bg-navy/60">
+    <header class="flex items-start justify-between gap-md p-lg border-b border-outline">
+      <div class="flex items-center gap-sm">
+        <span class="inline-block w-sm h-sm rounded-full bg-live-lime" aria-hidden="true"></span>
+        <h2 id="ready-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Match Setup Locked</h2>
+      </div>
+      <button id="ready-close-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center min-w-touch-min min-h-touch-min -m-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle cursor-pointer">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-lg flex flex-col gap-md">
+      <p id="ready-summary-body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+        Both squads and 20 challenges are ready for the toss.
+      </p>
+    </div>
+    <footer class="p-lg border-t border-outline flex items-center justify-end bg-surface">
+      <button id="ready-done-btn" type="button" class="min-h-touch-min px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Done</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const CATEGORIES = ['All', 'Batting', 'Bowling', 'Power', 'Fielding', 'Fun', 'Team'];
+      const DIFFICULTIES = ['All', 'Easy', 'Medium', 'Hard'];
+
+      const DEFAULT_CHALLENGES = [
+        { id: 1, name: 'Dhurandhar Batsman', category: 'Batting', difficulty: 'Hard', rule: 'Score 18+ runs in a single over without losing a wicket.', selected: true },
+        { id: 2, name: 'Yorker King', category: 'Bowling', difficulty: 'Hard', rule: 'Land 3 consecutive yorkers inside the blockhole.', selected: true },
+        { id: 3, name: 'One-Hand Cricket', category: 'Fun', difficulty: 'Medium', rule: 'Batter must play the entire over using only their top hand.', selected: true },
+        { id: 4, name: 'Powerplay Blitz', category: 'Power', difficulty: 'Medium', rule: 'Hit at least two boundaries in the first 4 balls.', selected: true },
+        { id: 5, name: 'Golden Arm', category: 'Bowling', difficulty: 'Medium', rule: 'Take a wicket within the first 2 deliveries of your spell.', selected: true },
+        { id: 6, name: 'Direct Hit', category: 'Fielding', difficulty: 'Hard', rule: 'Effect a run-out with a direct throw to the stumps.', selected: true },
+        { id: 7, name: 'Last Man Standing', category: 'Team', difficulty: 'Hard', rule: 'Survive the final over with 1 wicket in hand and score 8+.', selected: true },
+        { id: 8, name: 'No-Look Six', category: 'Fun', difficulty: 'Hard', rule: 'Clear the straight boundary without watching the follow-through.', selected: true },
+        { id: 9, name: 'Dot Ball Lock', category: 'Bowling', difficulty: 'Easy', rule: 'Bowl 3 dot balls in an over without conceding a wide.', selected: true },
+        { id: 10, name: 'Reverse Sweep Dare', category: 'Batting', difficulty: 'Medium', rule: 'Score 4+ runs off a reverse sweep or switch hit.', selected: true },
+        { id: 11, name: 'Maiden Over', category: 'Bowling', difficulty: 'Hard', rule: 'Concede 0 runs across all 6 legal deliveries.', selected: true },
+        { id: 12, name: 'Catch of the Match', category: 'Fielding', difficulty: 'Medium', rule: 'Take a clean one-handed catch inside the 30-yard ring.', selected: true },
+        { id: 13, name: 'Impact Player Surge', category: 'Team', difficulty: 'Easy', rule: 'An Impact-tagged player scores 10+ runs or takes a wicket.', selected: true },
+        { id: 14, name: 'Free Hit Frenzy', category: 'Power', difficulty: 'Easy', rule: 'Convert any Free Hit delivery into a boundary.', selected: true },
+        { id: 15, name: 'Tailender Hero', category: 'Batting', difficulty: 'Medium', rule: 'Number 8 or lower hits a clean six off a pace bowler.', selected: true },
+        { id: 16, name: 'Captain’s Call', category: 'Team', difficulty: 'Easy', rule: 'Bowling captain sets an all-offside field and concedes under 6.', selected: true },
+        { id: 17, name: 'Slow-Ball Trap', category: 'Bowling', difficulty: 'Easy', rule: 'Deceive the batter with a cutter for a dot or wicket.', selected: true },
+        { id: 18, name: 'Boundary Relay', category: 'Fielding', difficulty: 'Medium', rule: 'Save a certain four with a diving stop and clean relay.', selected: true },
+        { id: 19, name: 'Double Runs Over', category: 'Power', difficulty: 'Medium', rule: 'Every run scored in this over counts double; wickets cost -4.', selected: true },
+        { id: 20, name: 'Silent Over', category: 'Fun', difficulty: 'Easy', rule: 'Fielding side cannot appeal or shout for an entire over.', selected: true }
+      ];
+
+      let challenges = DEFAULT_CHALLENGES.map((c) => Object.assign({}, c));
+      let activeCategory = 'All';
+      let activeDifficulty = 'All';
+      let searchQuery = '';
+
+      // Read team names from Screen 1 if present
+      try {
+        const savedTeams = localStorage.getItem('tcc_phase1_teams');
+        if (savedTeams) {
+          const parsed = JSON.parse(savedTeams);
+          if (parsed && parsed.teamA && parsed.teamB) {
+            const a = parsed.teamA.name.trim() || 'Team A';
+            const b = parsed.teamB.name.trim() || 'Team B';
+            document.getElementById('header-matchup-tag').textContent = a + ' vs ' + b;
+          }
+        }
+      } catch (e) {}
+
+      function difficultyClasses(diff) {
+        if (diff === 'Hard') return 'bg-secondary-container text-on-secondary-container border border-secondary/30';
+        if (diff === 'Medium') return 'bg-warning-container text-on-warning-container border border-warning/20';
+        return 'bg-primary-container text-on-primary-container border border-primary/20';
+      }
+
+      function renderFilters() {
+        const catContainer = document.getElementById('category-pills');
+        catContainer.innerHTML = '';
+        CATEGORIES.forEach((cat) => {
+          const active = cat === activeCategory;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-h-[40px] px-md py-xs rounded-full bg-navy text-on-navy border border-navy font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'
+            : 'min-h-[40px] px-md py-xs rounded-full bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderFilters();
+            renderChallenges();
+          });
+          catContainer.appendChild(btn);
+        });
+
+        const diffContainer = document.getElementById('difficulty-pills');
+        diffContainer.innerHTML = '';
+        DIFFICULTIES.forEach((diff) => {
+          const active = diff === activeDifficulty;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-h-[40px] px-md py-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy'
+            : 'min-h-[40px] px-md py-xs rounded-full bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-subtle font-label text-label-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy';
+          btn.textContent = diff;
+          btn.addEventListener('click', () => {
+            activeDifficulty = diff;
+            renderFilters();
+            renderChallenges();
+          });
+          diffContainer.appendChild(btn);
+        });
+      }
+
+      function renderChallenges() {
+        const grid = document.getElementById('challenges-grid');
+        const empty = document.getElementById('empty-search-state');
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = challenges.filter((c) => {
+          const matchCat = activeCategory === 'All' || c.category === activeCategory;
+          const matchDiff = activeDifficulty === 'All' || c.difficulty === activeDifficulty;
+          const matchSearch = !q || c.name.toLowerCase().includes(q) || c.rule.toLowerCase().includes(q);
+          return matchCat && matchDiff && matchSearch;
+        });
+
+        grid.innerHTML = '';
+        empty.hidden = filtered.length > 0;
+
+        filtered.forEach((c) => {
+          const label = document.createElement('label');
+          label.className = c.selected
+            ? 'bg-surface-card text-on-surface-card border border-primary rounded-md p-lg flex flex-col justify-between gap-md cursor-pointer transition-colors duration-tap-feedback focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-navy'
+            : 'bg-surface-card text-on-surface-card border border-outline hover:border-outline-strong rounded-md p-lg flex flex-col justify-between gap-md cursor-pointer transition-colors duration-tap-feedback focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-navy';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-sm';
+
+          const titleWrap = document.createElement('div');
+          titleWrap.className = 'flex flex-col gap-xs';
+          titleWrap.innerHTML =
+            '<span class="font-title text-title-md text-on-surface-card">' + c.name.replace(/</g, '&lt;') + '</span>' +
+            '<div class="flex flex-wrap items-center gap-xs">' +
+              '<span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm">' + c.category + '</span>' +
+              '<span class="px-sm py-xs rounded-full font-label text-label-sm ' + difficultyClasses(c.difficulty) + '">' + c.difficulty + '</span>' +
+            '</div>';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = c.selected;
+          checkbox.className = 'w-[22px] h-[22px] rounded border-outline-strong text-primary focus:ring-navy shrink-0 cursor-pointer';
+          checkbox.addEventListener('change', () => {
+            c.selected = checkbox.checked;
+            renderChallenges();
+          });
+
+          top.appendChild(titleWrap);
+          top.appendChild(checkbox);
+
+          const ruleP = document.createElement('p');
+          ruleP.className = 'font-body text-body-sm text-on-surface-muted text-balance';
+          ruleP.textContent = c.rule;
+
+          label.appendChild(top);
+          label.appendChild(ruleP);
+          grid.appendChild(label);
+        });
+
+        const selectedCount = challenges.filter((c) => c.selected).length;
+        const totalCount = challenges.length;
+        document.getElementById('pool-count-text').textContent = selectedCount + ' of ' + totalCount + ' Challenges Selected';
+        document.getElementById('filter-showing-text').textContent = 'Showing ' + filtered.length;
+        document.getElementById('select-all-btn').querySelector('span').textContent = 'Select All (' + totalCount + ')';
+        document.getElementById('start-match-btn').querySelector('span:first-child').textContent = 'Start Match';
+        document.getElementById('pool-validation').hidden = selectedCount > 0;
+      }
+
+      document.getElementById('challenge-search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderChallenges();
+      });
+
+      document.getElementById('select-all-btn').addEventListener('click', () => {
+        challenges.forEach((c) => { c.selected = true; });
+        renderChallenges();
+      });
+
+      document.getElementById('clear-all-btn').addEventListener('click', () => {
+        challenges.forEach((c) => { c.selected = false; });
+        renderChallenges();
+      });
+
+      // Custom Challenge Modal
+      const customModal = document.getElementById('custom-challenge-modal');
+      const customForm = document.getElementById('custom-challenge-form');
+      document.getElementById('open-custom-modal-btn').addEventListener('click', () => customModal.showModal());
+      document.getElementById('custom-modal-close').addEventListener('click', () => customModal.close());
+      document.getElementById('custom-modal-cancel').addEventListener('click', () => customModal.close());
+
+      customForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('custom-name-input').value.trim();
+        const category = document.getElementById('custom-category-select').value;
+        const difficulty = document.getElementById('custom-difficulty-select').value;
+        const rule = document.getElementById('custom-rule-input').value.trim();
+        if (!name || !rule) return;
+
+        challenges.unshift({
+          id: Date.now(),
+          name: name,
+          category: category,
+          difficulty: difficulty,
+          rule: rule,
+          selected: true
+        });
+        customForm.reset();
+        customModal.close();
+        renderChallenges();
+      });
+
+      // Start Match action
+      const readyModal = document.getElementById('match-ready-modal');
+      document.getElementById('start-match-btn').addEventListener('click', () => {
+        const selectedCount = challenges.filter((c) => c.selected).length;
+        if (selectedCount === 0) {
+          document.getElementById('pool-validation').hidden = false;
+          document.getElementById('pool-validation').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        document.getElementById('ready-summary-body').textContent =
+          'Your squads and ' + selectedCount + ' active challenges are locked in and ready for the toss.';
+        readyModal.showModal();
+      });
+      document.getElementById('ready-close-btn').addEventListener('click', () => readyModal.close());
+      document.getElementById('ready-done-btn').addEventListener('click', () => readyModal.close());
+
+      // Support modal
+      const supportModal = document.getElementById('support-modal');
+      document.getElementById('support-btn').addEventListener('click', () => supportModal.showModal());
+      document.getElementById('support-close-btn').addEventListener('click', () => supportModal.close());
+      document.getElementById('support-done-btn').addEventListener('click', () => supportModal.close());
+
+      renderFilters();
+      renderChallenges();
+    })();
+  </script>
+
+
+</body></html>
