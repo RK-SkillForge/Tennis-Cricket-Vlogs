@@ -153,3 +153,109 @@ Browsers block API requests if the backend does not explicitly allow your fronte
 | **Frontend calls `localhost:8000`** | `VITE_API_BASE_URL` wasn't set before building | Add `VITE_API_BASE_URL` in Cloudflare/Vercel env vars and trigger a **new build/deploy** |
 | **Render build/start fails** | Wrong Root Directory or missing dependency | Confirm Root Directory is `backend` and Start Command is `uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
 | **MongoDB connection timeout** | Atlas IP allowlist missing `0.0.0.0/0` or unencoded password | Add `0.0.0.0/0` in Atlas **Network Access** and URL-encode special characters in `MONGODB_URI` |
+
+---
+
+## Alternative: Always-On Hybrid Setup (Cloudflare Domain & Frontend + AWS Backend)
+
+If you want to avoid **Render Free's 15-minute inactivity sleep** (cold starts) and you have **AWS credits (e.g., $200 credit)** or **AWS Free Tier**, running your **Frontend + Custom Domain on Cloudflare** and your **Backend on AWS** is a strong, production-grade hybrid architecture.
+
+### Why This Approach Works Well
+- **No Cold Starts:** Unlike Render Free, an AWS backend (EC2 / App Runner / Lightsail) stays **always-on 24/7**, so API requests respond immediately.
+- **Best of Cloudflare:** Cloudflare Pages gives you **unlimited static bandwidth ($0)** for the React/Vite frontend, and Cloudflare DNS gives you **free SSL, DDoS protection, and custom domain routing** (`yourdomain.com` for frontend, `api.yourdomain.com` for backend).
+- **Low Latency with MongoDB Atlas:** Because MongoDB Atlas M0 also runs on AWS (e.g., Mumbai `ap-south-1`), placing your AWS backend in the **same region (`ap-south-1`)** keeps database queries very fast.
+- **Survives Months on $200 Credits:** A small instance like EC2 `t3.micro` / `t2.micro` or Lightsail costs roughly ~$5–$10/month, meaning $200 in AWS credits can easily cover **12+ months** if monitored properly.
+
+### Hybrid Architecture Overview
+1. **Domain & DNS:** **Cloudflare** (`yourdomain.com` → Frontend, `api.yourdomain.com` → AWS Backend)
+2. **Frontend (`frontend/`):** **Cloudflare Pages (Free)**
+3. **Backend (`backend/`):** **AWS EC2 (`t3.micro` / `t2.micro` Ubuntu)** *(or AWS App Runner)* running FastAPI + Uvicorn behind Nginx
+4. **Database:** **MongoDB Atlas M0 (Free)** in the same AWS region (e.g., `ap-south-1`)
+
+---
+
+### Step A: Deploy the Backend on AWS (EC2 Example)
+
+1. **Launch an EC2 Instance:**
+   - Go to **AWS Console → EC2 → Launch Instance**.
+   - **OS:** Ubuntu Server 24.04 LTS (or 22.04 LTS).
+   - **Instance Type:** `t3.micro` or `t2.micro` (Free Tier eligible / low credit burn).
+   - **Region:** Same as your MongoDB Atlas cluster (e.g., `ap-south-1` Mumbai).
+   - **Security Group (Firewall):** Allow inbound ports:
+     - `22` (SSH — restrict to your IP if possible)
+     - `80` (HTTP) and `443` (HTTPS) from `0.0.0.0/0` (or Cloudflare IP ranges)
+2. **Install Python, Git & Nginx on EC2:**
+   ```bash
+   sudo apt update && sudo apt install -y python3-pip python3-venv git nginx
+   ```
+3. **Clone Repo & Set Up Virtual Environment:**
+   ```bash
+   git clone https://github.com/<your-username>/<your-repo>.git
+   cd <your-repo>/backend
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+4. **Create Production `.env` File in `backend/`:**
+   ```env
+   MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/tennis_cricket?retryWrites=true&w=majority
+   DATABASE_NAME=tennis_cricket
+   ENVIRONMENT=production
+   CORS_ORIGINS=https://yourdomain.com,https://www.yourdomain.com
+   HOST_TOKEN_SECRET=<your-generated-random-secret>
+   ```
+5. **Run FastAPI as a Background Service (`systemd`) so It Stays Always-On:**
+   Create `/etc/systemd/system/tennis-cricket-api.service`:
+   ```ini
+   [Unit]
+   Description=Tennis Cricket Challenges FastAPI Backend
+   After=network.target
+
+   [Service]
+   User=ubuntu
+   WorkingDirectory=/home/ubuntu/<your-repo>/backend
+   EnvironmentFile=/home/ubuntu/<your-repo>/backend/.env
+   ExecStart=/home/ubuntu/<your-repo>/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+   Restart=always
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+   Enable and start the service:
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now tennis-cricket-api
+   ```
+6. **Configure Nginx Reverse Proxy:**
+   Point `/etc/nginx/sites-available/tennis-cricket-api` to `http://127.0.0.1:8000` for `server_name api.yourdomain.com;`, enable it, and reload Nginx (`sudo systemctl reload nginx`).
+
+---
+
+### Step B: Connect Your Cloudflare Domain & Frontend
+
+1. **Frontend Custom Domain (Cloudflare Pages):**
+   - In **Cloudflare Dashboard → Workers & Pages → your project → Custom domains**, add `yourdomain.com` (and optionally `www.yourdomain.com`).
+   - Update `VITE_API_BASE_URL` in Cloudflare Pages environment variables to:
+     ```text
+     https://api.yourdomain.com
+     ```
+   - Trigger a **new deployment** so Vite bakes in the `api.yourdomain.com` URL.
+2. **Backend Subdomain DNS (Cloudflare DNS):**
+   - In **Cloudflare Dashboard → DNS → Records**, add an **A record**:
+     - **Name:** `api`
+     - **IPv4 address:** `<your-aws-ec2-public-ip>` (use an **Elastic IP** on AWS so the IP doesn't change on reboot)
+     - **Proxy status:** Proxied (orange cloud)
+3. **SSL/TLS Mode:**
+   - In **Cloudflare → SSL/TLS**, use **Full (strict)** and install a **Cloudflare Origin Certificate** (free, valid up to 15 years) on your EC2 Nginx config on port `443` so traffic between Cloudflare and AWS is encrypted end-to-end.
+4. **Update `CORS_ORIGINS` on AWS:**
+   - Ensure `CORS_ORIGINS` in `backend/.env` matches your exact Cloudflare frontend domain (e.g., `https://yourdomain.com` without a trailing slash), then restart the service:
+     ```bash
+     sudo systemctl restart tennis-cricket-api
+     ```
+
+---
+
+### Step C: AWS Credit & Billing Safety Tips
+- **Set a Billing Alarm:** In **AWS Billing and Cost Management → Budgets**, create a **$5 / $10 Zero-Spend or Credit Alert** so you get an email if anything unexpected starts accruing charges.
+- **Use an Elastic IP:** Attach an AWS Elastic IP to your EC2 instance (free while attached to a running instance) so your `api.yourdomain.com` DNS record never breaks after a server restart.
+- **Monitor Credit Expiry:** Note the expiration date of your $200 AWS credits so you can either renew, downgrade, or switch back to Render/Fly/Cloudflare before your card is billed.
