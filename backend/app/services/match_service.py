@@ -12,13 +12,13 @@ from app.data.default_config import LIFELINE_RULES
 
 
 def get_lifelines_count(player_count: int) -> int:
-    """Return initial swap lifelines for a 1-11 player roster using LIFELINE_RULES."""
+    """Return initial swap lifelines for a 1-15 player roster using LIFELINE_RULES."""
     for rule in LIFELINE_RULES:
         if rule["min_players"] <= player_count <= rule["max_players"]:
             return rule["lifelines"]
     raise HTTPException(
         status_code=status.HTTP_400_BAD_REQUEST,
-        detail=f"Invalid roster size: {player_count}. Must be 1-11.",
+        detail=f"Invalid roster size: {player_count}. Must be 1-15.",
     )
 
 
@@ -220,7 +220,7 @@ async def add_player_to_team(
     payload: dict[str, Any],
     host_token: str | None,
 ) -> dict[str, Any]:
-    """Append a player to team_a or team_b (max 11) and recalculate lifelines if SCHEDULED."""
+    """Append a player to team_a or team_b (max 15) and recalculate lifelines if SCHEDULED."""
     doc = await db["matches"].find_one({"_id": match_id})
     if doc is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Match not found.")
@@ -229,10 +229,10 @@ async def add_player_to_team(
 
     team = doc[team_key]
     current_count = len(team["players"])
-    if current_count >= 11:
+    if current_count >= 15:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Team already has the maximum of 11 players.",
+            detail="Team already has the maximum of 15 players.",
         )
 
     prefix = "a" if team_key == "team_a" else "b"

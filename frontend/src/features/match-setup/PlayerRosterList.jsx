@@ -1,13 +1,15 @@
 import { useState } from "react";
 import Button from "../../components/Button";
 
+const MAX_PLAYERS = 15;
+
 export default function PlayerRosterList({ players = [], placeholder, onChange }) {
   const [playerName, setPlayerName] = useState("");
 
   const handleAdd = (e) => {
     e.preventDefault();
     const trimmed = playerName.trim();
-    if (!trimmed || players.length >= 11) return;
+    if (!trimmed || players.length >= MAX_PLAYERS) return;
     onChange([...players, { name: trimmed, is_impact: false }]);
     setPlayerName("");
   };
@@ -29,10 +31,10 @@ export default function PlayerRosterList({ players = [], placeholder, onChange }
     <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
         <span style={{ fontSize: "0.84rem", fontWeight: 600, color: "var(--tcc-text)" }}>
-          Player Roster (1–11)
+          Player Roster (1–{MAX_PLAYERS})
         </span>
         <span className="tcc-mono" style={{ fontSize: "0.78rem", color: "var(--tcc-text-muted)" }}>
-          {players.length} / 11
+          {players.length} / {MAX_PLAYERS}
         </span>
       </div>
 
@@ -43,7 +45,7 @@ export default function PlayerRosterList({ players = [], placeholder, onChange }
           onChange={(e) => setPlayerName(e.target.value)}
           placeholder={placeholder}
           maxLength={24}
-          disabled={players.length >= 11}
+          disabled={players.length >= MAX_PLAYERS}
           style={{
             flex: 1,
             minWidth: 0,
@@ -59,7 +61,7 @@ export default function PlayerRosterList({ players = [], placeholder, onChange }
         <Button
           type="submit"
           variant="secondary"
-          disabled={players.length >= 11 || !playerName.trim()}
+          disabled={players.length >= MAX_PLAYERS || !playerName.trim()}
           style={{ flexShrink: 0, padding: "8px 16px" }}
         >
           + Add

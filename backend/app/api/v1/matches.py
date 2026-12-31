@@ -27,7 +27,7 @@ async def post_create_match(
     payload: MatchCreate,
     db: Annotated[AsyncIOMotorDatabase, Depends(get_database)],
 ) -> MatchCreatedResponse:
-    """Create or pre-schedule a match with two teams (1-11 players each)."""
+    """Create or pre-schedule a match with two teams (1-15 players each)."""
     result = await create_match(db, payload.model_dump())
     return MatchCreatedResponse(**result)
 

@@ -1,7 +1,7 @@
 from typing import Any
 
 LIFELINE_RULES: list[dict[str, int]] = [
-    {"min_players": 6, "max_players": 11, "lifelines": 3},
+    {"min_players": 6, "max_players": 15, "lifelines": 3},
     {"min_players": 4, "max_players": 5, "lifelines": 2},
     {"min_players": 3, "max_players": 3, "lifelines": 1},
     {"min_players": 1, "max_players": 2, "lifelines": 0},

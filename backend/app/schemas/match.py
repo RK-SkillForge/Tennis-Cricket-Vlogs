@@ -25,17 +25,17 @@ class PlayerSetup(BaseModel):
 
 
 class TeamSetup(BaseModel):
-    """Team configuration for Team A or Team B (1 to 11 players)."""
+    """Team configuration for Team A or Team B (1 to 15 players)."""
 
     name: str = Field(..., min_length=1, max_length=60)
     icon_id: str = Field(..., min_length=1, max_length=40)
-    players: list[PlayerSetup | str] = Field(..., min_length=1, max_length=11)
+    players: list[PlayerSetup | str] = Field(..., min_length=1, max_length=15)
 
     @field_validator("players")
     @classmethod
     def validate_player_count(cls, value: list[PlayerSetup | str]) -> list[PlayerSetup | str]:
-        if not (1 <= len(value) <= 11):
-            raise ValueError("Each team must have between 1 and 11 players.")
+        if not (1 <= len(value) <= 15):
+            raise ValueError("Each team must have between 1 and 15 players.")
         return value
 
 

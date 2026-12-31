@@ -19,8 +19,8 @@ class SocialLink(BaseModel):
 class LifelineRule(BaseModel):
     """Conditional swap lifeline rule based on squad size."""
 
-    min_players: int = Field(..., ge=1, le=11)
-    max_players: int = Field(..., ge=1, le=11)
+    min_players: int = Field(..., ge=1, le=15)
+    max_players: int = Field(..., ge=1, le=15)
     lifelines: int = Field(..., ge=0, le=3)
 
 
