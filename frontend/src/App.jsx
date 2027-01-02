@@ -162,6 +162,10 @@ export default function App() {
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode((prev) => !prev)}
         onSupportClick={() => setSupportOpen(true)}
+        onBrandClick={() => {
+          setActiveTab("setup");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
       />
 
       <main className="tcc-container tcc-main">

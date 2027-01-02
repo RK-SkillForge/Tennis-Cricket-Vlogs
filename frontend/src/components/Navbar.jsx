@@ -7,6 +7,7 @@ export default function Navbar({
   darkMode = false,
   onToggleDarkMode,
   onSupportClick,
+  onBrandClick,
 }) {
   return (
     <header
@@ -31,7 +32,22 @@ export default function Navbar({
           minHeight: "60px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+        <button
+          type="button"
+          onClick={onBrandClick}
+          aria-label="Go to Match and Team Setup"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+            minWidth: 0,
+            background: "transparent",
+            border: "none",
+            padding: 0,
+            textAlign: "left",
+            cursor: onBrandClick ? "pointer" : "default",
+          }}
+        >
           <img
             src={logoUrl}
             alt="Tennis Cricket Vlogs Logo"
@@ -72,7 +88,7 @@ export default function Navbar({
               {subtitle}
             </div>
           </div>
-        </div>
+        </button>
 
         <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }}>
           {onToggleDarkMode && (
