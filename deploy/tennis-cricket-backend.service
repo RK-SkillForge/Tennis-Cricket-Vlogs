@@ -1,0 +1,15 @@
+[Unit]
+Description=Tennis Cricket Challenges FastAPI Backend
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/Tennis-Cricket-Vlogs/backend
+EnvironmentFile=/home/ubuntu/Tennis-Cricket-Vlogs/backend/.env
+ExecStart=/home/ubuntu/Tennis-Cricket-Vlogs/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
